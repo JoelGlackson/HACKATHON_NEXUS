@@ -1,3 +1,4 @@
+from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema, extend_schema_view
 from rest_framework import mixins, permissions, status, viewsets
 from rest_framework.decorators import action
@@ -145,18 +146,18 @@ class InventoryViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewset
         )
         return Response(InventoryTransactionSerializer(tx).data, status=status.HTTP_201_CREATED)
 
-    @extend_schema(tags=["Inventory"], summary="List low-stock and out-of-stock alerts", responses={200: list})
+    @extend_schema(tags=["Inventory"], summary="List low-stock and out-of-stock alerts", responses={200: OpenApiTypes.OBJECT})
     @action(detail=False, methods=["get"], url_path="alerts")
     def alerts(self, request):
         items = [i for i in self.get_queryset() if i.stock_status in {"out_of_stock", "critical", "low_stock"}]
         return Response(InventorySerializer(items, many=True).data)
 
-    @extend_schema(tags=["Inventory"], summary="List low-stock products", responses={200: list})
+    @extend_schema(tags=["Inventory"], summary="List low-stock products", responses={200: OpenApiTypes.OBJECT})
     @action(detail=False, methods=["get"], url_path="low-stock")
     def low_stock(self, request):
         return self.alerts(request)
 
-    @extend_schema(tags=["Inventory"], summary="Aggregate stock summary per warehouse", responses={200: list})
+    @extend_schema(tags=["Inventory"], summary="Aggregate stock summary per warehouse", responses={200: OpenApiTypes.OBJECT})
     @action(detail=False, methods=["get"], url_path="warehouse-summary")
     def warehouse_summary(self, request):
         summary: dict[str, dict] = {}

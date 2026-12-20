@@ -39,6 +39,8 @@ class NotificationViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
     filterset_fields = ["category", "severity", "is_read"]
 
     def get_queryset(self):
+        if getattr(self, "swagger_fake_view", False):
+            return Notification.objects.none()
         return Notification.objects.filter(recipient=self.request.user)
 
     @extend_schema(tags=["Notifications"], summary="Mark single notification as read", responses={200: NotificationSerializer})

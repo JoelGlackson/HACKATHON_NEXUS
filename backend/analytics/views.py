@@ -5,6 +5,7 @@ import io
 from django.db.models import Avg, Count, Sum
 from django.db.models.functions import TruncDate
 from django.http import HttpResponse
+from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4, landscape
@@ -179,7 +180,7 @@ class InventoryAnalyticsView(APIView):
 class SupplierAnalyticsView(APIView):
     permission_classes = [IsAnalyticsStaff]
 
-    @extend_schema(tags=["Analytics"], summary="Supplier scorecard comparison analytics", responses={200: list})
+    @extend_schema(tags=["Analytics"], summary="Supplier scorecard comparison analytics", responses={200: OpenApiTypes.OBJECT})
     def get(self, request):
         suppliers = Supplier.objects.filter(is_active=True).prefetch_related("deliveries", "purchase_orders")
         return Response([compute_supplier_scorecard(s) for s in suppliers])
@@ -188,7 +189,7 @@ class SupplierAnalyticsView(APIView):
 class WarehouseAnalyticsView(APIView):
     permission_classes = [IsAnalyticsStaff]
 
-    @extend_schema(tags=["Analytics"], summary="Warehouse capacity and utilization analytics", responses={200: list})
+    @extend_schema(tags=["Analytics"], summary="Warehouse capacity and utilization analytics", responses={200: OpenApiTypes.OBJECT})
     def get(self, request):
         data = []
         for wh in Warehouse.objects.prefetch_related("inventory_items").filter(is_active=True):
@@ -230,7 +231,7 @@ class ExportReportView(APIView):
         # Allow ?format=csv and ?format=pdf query parameters without DRF renderer 404
         return (None, None)
 
-    @extend_schema(tags=["Analytics"], summary="Export orders, shipments, inventory, suppliers, or purchase-orders report (CSV/PDF)")
+    @extend_schema(tags=["Analytics"], summary="Export orders, shipments, inventory, suppliers, or purchase-orders report (CSV/PDF)", responses={200: OpenApiTypes.BINARY})
     def get(self, request, report_type: str):
         fmt = (request.query_params.get("format") or request.query_params.get("export") or "csv").lower()
         title, headers, rows = self._build_rows(report_type)

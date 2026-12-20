@@ -1,4 +1,5 @@
 from django.utils import timezone
+from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema
 from rest_framework import permissions, status
 from rest_framework.response import Response
@@ -24,13 +25,13 @@ class IsStaffAI(permissions.BasePermission):
 class InventoryForecastView(APIView):
     permission_classes = [IsStaffAI]
 
-    @extend_schema(tags=["AI Engine"], summary="Get AI inventory demand forecast & reorder recommendations", responses={200: list})
+    @extend_schema(tags=["AI Engine"], summary="Get AI inventory demand forecast & reorder recommendations", responses={200: OpenApiTypes.OBJECT})
     def get(self, request):
         product_id = request.query_params.get("product")
         horizon = int(request.query_params.get("horizon_days", 14))
         return Response(forecast_product_demand(product_id=product_id, horizon_days=horizon))
 
-    @extend_schema(tags=["AI Engine"], summary="Run & log AI inventory demand forecast", responses={200: list})
+    @extend_schema(tags=["AI Engine"], summary="Run & log AI inventory demand forecast", request=OpenApiTypes.OBJECT, responses={200: OpenApiTypes.OBJECT})
     def post(self, request):
         product_id = request.data.get("product")
         horizon = int(request.data.get("horizon_days", 14))
@@ -50,7 +51,7 @@ class InventoryForecastView(APIView):
 class DelayPredictionView(APIView):
     permission_classes = [IsStaffAI]
 
-    @extend_schema(tags=["AI Engine"], summary="Predict shipment delay risk", responses={200: dict})
+    @extend_schema(tags=["AI Engine"], summary="Predict shipment delay risk", request=OpenApiTypes.OBJECT, responses={200: dict})
     def post(self, request):
         shipment_id = request.data.get("shipment_id")
         shipment = Shipment.objects.select_related("origin_warehouse").filter(id=shipment_id).first()
@@ -75,7 +76,7 @@ class DelayPredictionView(APIView):
 class DelayPredictionListView(APIView):
     permission_classes = [IsStaffAI]
 
-    @extend_schema(tags=["AI Engine"], summary="Evaluate delay risk for active shipments", responses={200: list})
+    @extend_schema(tags=["AI Engine"], summary="Evaluate delay risk for active shipments", responses={200: OpenApiTypes.OBJECT})
     def get(self, request):
         active = Shipment.objects.select_related("origin_warehouse").exclude(
             status__in=["delivered", "cancelled"]
@@ -86,7 +87,7 @@ class DelayPredictionListView(APIView):
 class RouteOptimizationView(APIView):
     permission_classes = [IsStaffAI]
 
-    @extend_schema(tags=["AI Engine"], summary="Optimize multi-stop Indian delivery route via OSRM or Haversine fallback", responses={200: dict})
+    @extend_schema(tags=["AI Engine"], summary="Optimize multi-stop Indian delivery route via OSRM or Haversine fallback", request=OpenApiTypes.OBJECT, responses={200: dict})
     def post(self, request):
         origin = request.data.get("origin")
         stops = request.data.get("stops", [])
@@ -114,7 +115,7 @@ class RouteOptimizationView(APIView):
 class SupplierInsightsView(APIView):
     permission_classes = [IsStaffAI]
 
-    @extend_schema(tags=["AI Engine"], summary="Generate explainable supplier risk & performance insights", responses={200: list})
+    @extend_schema(tags=["AI Engine"], summary="Generate explainable supplier risk & performance insights", responses={200: OpenApiTypes.OBJECT})
     def get(self, request):
         return Response(generate_supplier_insights())
 

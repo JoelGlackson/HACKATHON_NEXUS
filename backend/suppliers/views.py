@@ -1,3 +1,4 @@
+from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema, extend_schema_view
 from rest_framework import permissions, status, viewsets
 from rest_framework.decorators import action
@@ -61,7 +62,7 @@ class SupplierViewSet(viewsets.ModelViewSet):
         supplier = self.get_object()
         return Response(compute_supplier_scorecard(supplier))
 
-    @extend_schema(tags=["Suppliers"], summary="Compare all active supplier scorecards", responses={200: list})
+    @extend_schema(tags=["Suppliers"], summary="Compare all active supplier scorecards", responses={200: OpenApiTypes.OBJECT})
     @action(detail=False, methods=["get"], url_path="compare")
     def compare(self, request):
         suppliers = self.get_queryset().filter(is_active=True)

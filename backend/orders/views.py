@@ -80,6 +80,8 @@ class OrderViewSet(
     ordering = ["-order_date"]
 
     def get_queryset(self):
+        if getattr(self, "swagger_fake_view", False):
+            return Order.objects.none()
         user = self.request.user
         qs = Order.objects.select_related("customer__user", "created_by").prefetch_related(
             "items__product", "timeline__changed_by"

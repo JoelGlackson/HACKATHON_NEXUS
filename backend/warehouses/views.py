@@ -1,3 +1,4 @@
+from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema, extend_schema_view
 from rest_framework import permissions, viewsets
 from rest_framework.decorators import action
@@ -59,7 +60,7 @@ class WarehouseViewSet(viewsets.ModelViewSet):
             request=self.request,
         )
 
-    @extend_schema(tags=["Warehouses"], summary="Get warehouse stock inventory", responses={200: list})
+    @extend_schema(tags=["Warehouses"], summary="Get warehouse stock inventory", responses={200: OpenApiTypes.OBJECT})
     @action(detail=True, methods=["get"], url_path="inventory")
     def inventory(self, request, pk=None):
         wh = self.get_object()

@@ -96,6 +96,8 @@ class ShipmentViewSet(viewsets.ModelViewSet):
     ordering = ["-created_at"]
 
     def get_queryset(self):
+        if getattr(self, "swagger_fake_view", False):
+            return Shipment.objects.none()
         user = self.request.user
         qs = Shipment.objects.select_related(
             "order", "customer__user", "origin_warehouse", "assigned_to"

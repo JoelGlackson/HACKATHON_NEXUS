@@ -86,7 +86,7 @@ class SupplierSerializer(serializers.ModelSerializer):
     def get_phone_display(self, obj) -> str:
         return format_indian_phone(obj.phone)
 
-    def get_reliability_score(self, obj):
+    def get_reliability_score(self, obj) -> float | None:
         return compute_supplier_scorecard(obj)["overall_reliability_score"]
 
     def get_rating_band(self, obj) -> str:

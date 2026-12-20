@@ -36,6 +36,8 @@ class CustomerProfileViewSet(viewsets.ModelViewSet):
     ordering_fields = ["created_at", "customer_code", "city"]
 
     def get_queryset(self):
+        if getattr(self, "swagger_fake_view", False):
+            return CustomerProfile.objects.none()
         user = self.request.user
         qs = CustomerProfile.objects.select_related("user")
         if user.has_any_role(STAFF_ROLE_CODES):
@@ -89,6 +91,8 @@ class SupportTicketViewSet(viewsets.ModelViewSet):
     ordering_fields = ["created_at", "priority", "status"]
 
     def get_queryset(self):
+        if getattr(self, "swagger_fake_view", False):
+            return SupportTicket.objects.none()
         user = self.request.user
         qs = SupportTicket.objects.select_related("customer__user", "assigned_to")
         if user.has_any_role(STAFF_ROLE_CODES):
