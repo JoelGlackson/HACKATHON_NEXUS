@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #F7F9FC;
+    --surface: #FFFFFF;
+    --surface-muted: #F1F5F9;
+    --border: #E2E8F0;
+    --text: #0F172A;
+    --text-muted: #64748B;
+  }
+
+  .dark {
+    --bg: #070C1A;
+    --surface: #0F172A;
+    --surface-muted: #172036;
+    --border: #1E293B;
+    --text: #F8FAFC;
+    --text-muted: #94A3B8;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: "Inter", "Manrope", system-ui, -apple-system, sans-serif;
+  }
+}
+
+.nexus-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.04), 0 4px 16px -4px rgba(15, 23, 42, 0.06);
+}
+
+.dark .nexus-card {
+  box-shadow: 0 4px 24px -6px rgba(0, 0, 0, 0.45);
+}
+
+.nexus-input {
+  @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-nexus-indigo focus:outline-none focus:ring-2 focus:ring-nexus-indigo/20 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-100 dark:placeholder:text-slate-500;
+}
+
+.nexus-btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-nexus-indigo px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-nexus-indigo/40 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.nexus-btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-300 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:bg-slate-700;
+}

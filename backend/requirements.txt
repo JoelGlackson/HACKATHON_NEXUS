@@ -1,0 +1,19 @@
+# Core Framework
+Django==6.1.4
+djangorestframework==3.18.3
+djangorestframework-simplejwt==5.5.1
+drf-spectacular==0.30.0
+django-cors-headers==4.9.0
+django-filter==26.2
+
+# Realtime & ASGI
+channels==4.3.2
+daphne==4.2.3
+
+# Database & Config
+psycopg[binary]==3.3.10
+python-dotenv==1.2.4
+
+# Media / Utilities
+pillow==13.0.0
+cryptography==51.0.1

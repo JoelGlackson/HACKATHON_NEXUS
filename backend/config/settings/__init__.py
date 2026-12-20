@@ -1,0 +1,1 @@
+"""NEXUS settings package."""
