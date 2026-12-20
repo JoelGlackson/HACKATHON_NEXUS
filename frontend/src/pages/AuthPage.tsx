@@ -249,85 +249,88 @@ export function AuthPage({ initialMode = "login" }: { initialMode?: AuthMode }) 
   return (
     <div className="grid min-h-screen grid-cols-1 bg-nexus-bg dark:bg-[#070C1A] lg:h-screen lg:grid-cols-12 lg:overflow-hidden">
       {/* LEFT PANEL — About NEXUS */}
-      <section className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0B1437] via-nexus-navy to-[#1E1B4B] px-6 py-5 text-white sm:px-8 lg:col-span-7 lg:h-full lg:px-10 lg:py-5 xl:px-12 xl:py-6">
+      <section className="relative flex flex-col justify-between gap-4 overflow-hidden bg-gradient-to-br from-[#0B1437] via-nexus-navy to-[#1E1B4B] px-7 py-6 text-white sm:px-10 lg:col-span-7 lg:h-full lg:px-10 lg:py-7 xl:px-14 xl:py-8">
         {/* Subtle ambient glows */}
-        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-nexus-cyan/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-28 -left-16 h-72 w-72 rounded-full bg-nexus-violet/20 blur-3xl" />
+        <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-nexus-cyan/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-28 -left-16 h-80 w-80 rounded-full bg-nexus-violet/20 blur-3xl" />
 
-        <div className="relative z-10 space-y-3 xl:space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <NexusLogo variant="light" />
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-cyan-200">
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan-300" />
-              AI Control Tower Platform
-            </span>
-          </div>
+        {/* Header */}
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
+          <NexusLogo variant="light" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-cyan-200">
+            <span className="h-2 w-2 rounded-full bg-cyan-300" />
+            AI Control Tower Platform
+          </span>
+        </div>
 
-          <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300">
-              Connecting Every Link. Predicting Every Move.
-            </p>
-            <h1 className="mt-1 text-xl font-extrabold leading-tight tracking-tight sm:text-2xl xl:text-[28px]">
-              Intelligent Supply Chain Operations, Unified in Real Time.
-            </h1>
-            <p className="mt-1.5 text-[12px] leading-relaxed text-slate-300 xl:text-[13px]">
-              NEXUS brings customers, employees, suppliers, warehouses and transportation operations together in one
-              AI-powered platform — anticipating disruptions, optimizing raw material inventory, improving delivery
-              performance, and enabling smarter operational decisions across India.
-            </p>
-          </div>
+        {/* Hero Copy */}
+        <div className="relative z-10 max-w-3xl">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300 xl:text-[13px]">
+            Connecting Every Link. Predicting Every Move.
+          </p>
+          <h1 className="mt-2 text-2xl font-extrabold leading-[1.15] tracking-tight sm:text-3xl xl:text-[38px]">
+            Intelligent Supply Chain Operations, Unified in Real Time.
+          </h1>
+          <p className="mt-2.5 text-[13.5px] leading-relaxed text-slate-300 xl:text-[15.5px]">
+            NEXUS brings customers, employees, suppliers, warehouses and transportation operations together in one
+            AI-powered platform — anticipating disruptions, optimizing raw material inventory, improving delivery
+            performance, and enabling smarter operational decisions across India.
+          </p>
+        </div>
 
+        {/* Animated Full-Width Network Diagram (grows to fill remaining height naturally) */}
+        <div className="relative z-10 flex min-h-[155px] flex-1 flex-col">
           <SupplyChainIllustration />
+        </div>
 
-          {/* Who We Are / Mission / Vision */}
-          <div className="grid gap-2.5 sm:grid-cols-3">
-            <div className="rounded-xl border border-white/10 bg-white/[0.04] p-2.5">
-              <h3 className="text-[10px] font-bold uppercase tracking-wider text-cyan-300">Who We Are</h3>
-              <p className="mt-1 text-[11px] leading-snug text-slate-300">
-                A unified supply chain platform connecting paper manufacturing inputs, stakeholders, and AI analytics.
-              </p>
-            </div>
-            <div className="rounded-xl border border-white/10 bg-white/[0.04] p-2.5">
-              <h3 className="text-[10px] font-bold uppercase tracking-wider text-indigo-300">Our Mission</h3>
-              <p className="mt-1 text-[11px] leading-snug text-slate-300">
-                Simplify supply chain complexity through intelligent technology, automation, and connected operations.
-              </p>
-            </div>
-            <div className="rounded-xl border border-white/10 bg-white/[0.04] p-2.5">
-              <h3 className="text-[10px] font-bold uppercase tracking-wider text-violet-300">Our Vision</h3>
-              <p className="mt-1 text-[11px] leading-snug text-slate-300">
-                Build a smarter, more transparent, and sustainable supply chain aligned with SDGs 9, 12 & 13.
-              </p>
-            </div>
+        {/* Who We Are / Mission / Vision */}
+        <div className="relative z-10 grid gap-3 sm:grid-cols-3">
+          <div className="rounded-xl border border-white/10 bg-white/[0.05] p-3.5 xl:p-4">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-300">Who We Are</h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-200 xl:text-[13px]">
+              A unified supply chain platform connecting paper manufacturing inputs, stakeholders, and AI analytics.
+            </p>
           </div>
+          <div className="rounded-xl border border-white/10 bg-white/[0.05] p-3.5 xl:p-4">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-indigo-300">Our Mission</h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-200 xl:text-[13px]">
+              Simplify supply chain complexity through intelligent technology, automation, and connected operations.
+            </p>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-white/[0.05] p-3.5 xl:p-4">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-violet-300">Our Vision</h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-200 xl:text-[13px]">
+              Build a smarter, more transparent, and sustainable supply chain aligned with SDGs 9, 12 & 13.
+            </p>
+          </div>
+        </div>
 
-          {/* Solutions */}
-          <div>
-            <h3 className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">
-              Our Solutions
-            </h3>
-            <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
-              {SOLUTIONS.map(({ icon: Icon, label }) => (
-                <div
-                  key={label}
-                  className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-[11px] font-medium text-slate-200"
-                >
-                  <Icon className="h-3.5 w-3.5 shrink-0 text-cyan-300" />
-                  <span className="truncate">{label}</span>
-                </div>
-              ))}
-            </div>
+        {/* Solutions */}
+        <div className="relative z-10">
+          <h3 className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-slate-400">
+            Our Solutions
+          </h3>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {SOLUTIONS.map(({ icon: Icon, label }) => (
+              <div
+                key={label}
+                className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-xs font-medium text-slate-100 xl:text-[13px]"
+              >
+                <Icon className="h-4 w-4 shrink-0 text-cyan-300" />
+                <span className="truncate">{label}</span>
+              </div>
+            ))}
           </div>
         </div>
 
         {/* Technology Highlights */}
-        <div className="relative z-10 mt-3 flex flex-wrap items-center gap-1.5 border-t border-white/10 pt-3">
+        <div className="relative z-10 flex flex-wrap items-center gap-2 border-t border-white/10 pt-3.5">
           {TECH_HIGHLIGHTS.map(({ icon: Icon, label }) => (
             <span
               key={label}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-0.5 text-[10px] font-medium text-slate-200"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-1.5 text-xs font-medium text-slate-100"
             >
-              <Icon className="h-3 w-3 text-nexus-cyan" />
+              <Icon className="h-3.5 w-3.5 text-nexus-cyan" />
               {label}
             </span>
           ))}
