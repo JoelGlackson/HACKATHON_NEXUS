@@ -14,6 +14,17 @@ api_v1_patterns = [
     path("auth/", include("accounts.urls")),
     path("", include("users.urls")),
     path("", include("audit.urls")),
+    path("", include("customers.urls")),
+    path("", include("products.urls")),
+    path("", include("orders.urls")),
+    path("", include("warehouses.urls")),
+    path("", include("shipments.urls")),
+    path("", include("inventory.urls")),
+    path("", include("suppliers.urls")),
+    path("", include("procurement.urls")),
+    path("", include("ai_engine.urls")),
+    path("", include("notifications.urls")),
+    path("", include("analytics.urls")),
 ]
 
 urlpatterns = [

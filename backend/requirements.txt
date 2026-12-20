@@ -14,6 +14,16 @@ daphne==4.2.3
 psycopg[binary]==3.3.10
 python-dotenv==1.2.4
 
+# AI / ML & Data Processing
+numpy>=2.0
+pandas>=2.2
+scikit-learn>=1.5
+joblib>=1.4
+
+# HTTP Integrations & PDF Reporting
+requests>=2.32
+reportlab>=4.2
+
 # Media / Utilities
 pillow==13.0.0
 cryptography==51.0.1

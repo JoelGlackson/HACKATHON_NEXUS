@@ -89,13 +89,15 @@ const TECH_HIGHLIGHTS = [
 ];
 
 const DEMO_USERS = [
-  { role: "Super Admin", email: "admin@nexus-demo.local" },
-  { role: "Operations Admin", email: "ops@nexus-demo.local" },
-  { role: "Warehouse Mgr", email: "warehouse@nexus-demo.local" },
-  { role: "Logistics Mgr", email: "logistics@nexus-demo.local" },
-  { role: "Procurement Mgr", email: "procurement@nexus-demo.local" },
-  { role: "Employee + Customer", email: "employee@nexus-demo.local" },
-  { role: "Customer", email: "customer@nexus-demo.local" },
+  { role: "JOEL Glackson · Super Admin", email: "admin@nexus-demo.local" },
+  { role: "USHA · Operations Admin", email: "ops@nexus-demo.local" },
+  { role: "MANASA · Warehouse Mgr", email: "warehouse@nexus-demo.local" },
+  { role: "HARISH · Logistics Mgr", email: "logistics@nexus-demo.local" },
+  { role: "ARJUN · Procurement Mgr", email: "procurement@nexus-demo.local" },
+  { role: "PRIYA · Employee", email: "employee@nexus-demo.local" },
+  { role: "RAHUL · Customer", email: "rahul@nexus-demo.local" },
+  { role: "ANANYA · Customer", email: "ananya@nexus-demo.local" },
+  { role: "KIRAN · Customer + Employee", email: "kiran@nexus-demo.local" },
 ];
 
 export function AuthPage({ initialMode = "login" }: { initialMode?: AuthMode }) {
@@ -597,11 +599,11 @@ export function AuthPage({ initialMode = "login" }: { initialMode?: AuthMode }) 
                       </div>
                       <div>
                         <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                          Phone (Optional)
+                          Mobile (+91, Optional)
                         </label>
                         <input
                           type="tel"
-                          placeholder="+1 555 0100"
+                          placeholder="+91 98765 43210"
                           className="nexus-input"
                           {...registerForm.register("phone")}
                         />

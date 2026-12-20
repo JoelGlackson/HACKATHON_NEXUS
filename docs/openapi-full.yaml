@@ -1,0 +1,7226 @@
+openapi: 3.0.3
+info:
+  title: NEXUS — Intelligent Supply Chain Management Platform API
+  version: 1.0.0
+  description: |-
+    Connecting Every Link. Predicting Every Move.
+
+    Versioned REST API for authentication, RBAC, immutable audit logs, and upcoming supply chain checkpoints.
+paths:
+  /api/v1/ai/control-tower/:
+    get:
+      operationId: ai_control_tower_retrieve
+      description: Unified NEXUS AI Control Tower combining live alerts and explainable
+        recommendations.
+      summary: Unified AI Control Tower operational intelligence feed
+      tags:
+      - AI Engine
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/ai/delay-prediction/:
+    post:
+      operationId: ai_delay_prediction_create
+      summary: Predict shipment delay risk
+      tags:
+      - AI Engine
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/ai/delay-predictions/:
+    get:
+      operationId: ai_delay_predictions_retrieve
+      summary: Evaluate delay risk for active shipments
+      tags:
+      - AI Engine
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+                description: Unspecified response body
+          description: ''
+  /api/v1/ai/inventory-forecast/:
+    get:
+      operationId: ai_inventory_forecast_retrieve
+      summary: Get AI inventory demand forecast & reorder recommendations
+      tags:
+      - AI Engine
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+                description: Unspecified response body
+          description: ''
+    post:
+      operationId: ai_inventory_forecast_create
+      summary: Run & log AI inventory demand forecast
+      tags:
+      - AI Engine
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+                description: Unspecified response body
+          description: ''
+  /api/v1/ai/route-optimization/:
+    post:
+      operationId: ai_route_optimization_create
+      summary: Optimize multi-stop Indian delivery route via OSRM or Haversine fallback
+      tags:
+      - AI Engine
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/ai/supplier-insights/:
+    get:
+      operationId: ai_supplier_insights_retrieve
+      summary: Generate explainable supplier risk & performance insights
+      tags:
+      - AI Engine
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+                description: Unspecified response body
+          description: ''
+  /api/v1/analytics/inventory/:
+    get:
+      operationId: analytics_inventory_retrieve
+      summary: Inventory health distribution across warehouses
+      tags:
+      - Analytics
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/analytics/logistics/:
+    get:
+      operationId: analytics_logistics_retrieve
+      summary: Logistics workload and delivery distance summary
+      tags:
+      - Analytics
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/analytics/orders/:
+    get:
+      operationId: analytics_orders_retrieve
+      summary: Order status breakdown and daily revenue trends (INR)
+      tags:
+      - Analytics
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/analytics/overview/:
+    get:
+      operationId: analytics_overview_retrieve
+      summary: Executive supply chain analytics overview (INR, real DB)
+      tags:
+      - Analytics
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/analytics/reports/{report_type}/:
+    get:
+      operationId: analytics_reports_retrieve
+      description: Export real database reports in CSV or ReportLab PDF format.
+      summary: Export orders, shipments, inventory, suppliers, or purchase-orders
+        report (CSV/PDF)
+      parameters:
+      - in: path
+        name: report_type
+        schema:
+          type: string
+        required: true
+      tags:
+      - Analytics
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/analytics/shipments/:
+    get:
+      operationId: analytics_shipments_retrieve
+      summary: Shipment status & route distance metrics
+      tags:
+      - Analytics
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/analytics/suppliers/:
+    get:
+      operationId: analytics_suppliers_retrieve
+      summary: Supplier scorecard comparison analytics
+      tags:
+      - Analytics
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+                description: Unspecified response body
+          description: ''
+  /api/v1/analytics/warehouses/:
+    get:
+      operationId: analytics_warehouses_retrieve
+      summary: Warehouse capacity and utilization analytics
+      tags:
+      - Analytics
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+                description: Unspecified response body
+          description: ''
+  /api/v1/audit-logs/:
+    get:
+      operationId: audit_logs_list
+      description: Read-only endpoint for viewing immutable audit logs (Admins only).
+      summary: List immutable audit log records
+      parameters:
+      - in: query
+        name: action
+        schema:
+          type: string
+      - in: query
+        name: actor_email
+        schema:
+          type: string
+      - in: query
+        name: category
+        schema:
+          type: string
+          enum:
+          - auth
+          - inventory
+          - order
+          - procurement
+          - rbac
+          - shipment
+          - supplier
+          - system
+          - user
+        description: |-
+          * `auth` - Authentication
+          * `user` - User Management
+          * `rbac` - Roles & Permissions
+          * `system` - System
+          * `order` - Orders
+          * `shipment` - Shipments
+          * `inventory` - Inventory
+          * `supplier` - Suppliers
+          * `procurement` - Procurement
+      - in: query
+        name: date_from
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: date_to
+        schema:
+          type: string
+          format: date-time
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: resource_type
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - Audit
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAuditLogList'
+          description: ''
+  /api/v1/audit-logs/{id}/:
+    get:
+      operationId: audit_logs_retrieve
+      description: Read-only endpoint for viewing immutable audit logs (Admins only).
+      summary: Retrieve single audit log record
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this audit log.
+        required: true
+      tags:
+      - Audit
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuditLog'
+          description: ''
+  /api/v1/auth/change-password/:
+    post:
+      operationId: auth_change_password_create
+      summary: Change current user's password
+      tags:
+      - Authentication
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangePasswordRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ChangePasswordRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ChangePasswordRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/auth/forgot-password/:
+    post:
+      operationId: auth_forgot_password_create
+      summary: Request a password reset token
+      tags:
+      - Authentication
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ForgotPasswordRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ForgotPasswordRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ForgotPasswordRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/auth/login/:
+    post:
+      operationId: auth_login_create
+      summary: Authenticate user and issue JWT tokens
+      tags:
+      - Authentication
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTokenResponse'
+          description: ''
+  /api/v1/auth/logout/:
+    post:
+      operationId: auth_logout_create
+      summary: Logout and blacklist refresh token
+      tags:
+      - Authentication
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LogoutRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LogoutRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LogoutRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/auth/profile/:
+    get:
+      operationId: auth_profile_retrieve
+      summary: Get current authenticated user profile
+      tags:
+      - Authentication
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserSummary'
+          description: ''
+    patch:
+      operationId: auth_profile_partial_update
+      summary: Update current authenticated user profile
+      tags:
+      - Authentication
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedProfileUpdateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedProfileUpdateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedProfileUpdateRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserSummary'
+          description: ''
+  /api/v1/auth/register/:
+    post:
+      operationId: auth_register_create
+      summary: Register a new customer account
+      tags:
+      - Authentication
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTokenResponse'
+          description: ''
+  /api/v1/auth/resend-verification/:
+    post:
+      operationId: auth_resend_verification_create
+      summary: Resend email verification token for current user
+      tags:
+      - Authentication
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/auth/reset-password/:
+    post:
+      operationId: auth_reset_password_create
+      summary: Reset password using a single-use reset token
+      tags:
+      - Authentication
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResetPasswordRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ResetPasswordRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ResetPasswordRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/auth/token/refresh/:
+    post:
+      operationId: auth_token_refresh_create
+      description: |-
+        Takes a refresh type JSON web token and returns an access type JSON web
+        token if the refresh token is valid.
+      summary: Rotate refresh token and get new access token
+      tags:
+      - Authentication
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRefresh'
+          description: ''
+  /api/v1/auth/verify-email/:
+    post:
+      operationId: auth_verify_email_create
+      summary: Verify account email using a single-use token
+      tags:
+      - Authentication
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyEmailRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VerifyEmailRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VerifyEmailRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/customers/:
+    get:
+      operationId: customers_list
+      summary: List customer profiles
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - Customers
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCustomerProfileList'
+          description: ''
+    post:
+      operationId: customers_create
+      summary: Create customer profile
+      tags:
+      - Customers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomerProfileRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CustomerProfileRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CustomerProfileRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerProfile'
+          description: ''
+  /api/v1/customers/{id}/:
+    get:
+      operationId: customers_retrieve
+      summary: Retrieve customer profile
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - Customers
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerProfile'
+          description: ''
+    put:
+      operationId: customers_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - customers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomerProfileRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CustomerProfileRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CustomerProfileRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerProfile'
+          description: ''
+    patch:
+      operationId: customers_partial_update
+      summary: Update customer profile
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - Customers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCustomerProfileRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCustomerProfileRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCustomerProfileRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerProfile'
+          description: ''
+    delete:
+      operationId: customers_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - customers
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/customers/me/:
+    get:
+      operationId: customers_me_retrieve
+      summary: Get or update the authenticated customer's profile
+      tags:
+      - Customers
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerProfile'
+          description: ''
+    patch:
+      operationId: customers_me_partial_update
+      summary: Get or update the authenticated customer's profile
+      tags:
+      - Customers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCustomerProfileRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCustomerProfileRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCustomerProfileRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerProfile'
+          description: ''
+  /api/v1/health/:
+    get:
+      operationId: health_retrieve
+      summary: API health check
+      tags:
+      - System
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/inventory/:
+    get:
+      operationId: inventory_list
+      summary: List multi-warehouse inventory records
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: product
+        schema:
+          type: string
+          format: uuid
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: warehouse
+        schema:
+          type: string
+          format: uuid
+      tags:
+      - Inventory
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedInventoryList'
+          description: ''
+  /api/v1/inventory/{id}/:
+    get:
+      operationId: inventory_retrieve
+      summary: Retrieve single inventory record
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this inventory.
+        required: true
+      tags:
+      - Inventory
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Inventory'
+          description: ''
+  /api/v1/inventory/adjustment/:
+    post:
+      operationId: inventory_adjustment_create
+      summary: Adjust stock to audited physical count
+      tags:
+      - Inventory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StockAdjustmentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StockAdjustmentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StockAdjustmentRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryTransaction'
+          description: ''
+  /api/v1/inventory/alerts/:
+    get:
+      operationId: inventory_alerts_retrieve
+      summary: List low-stock and out-of-stock alerts
+      tags:
+      - Inventory
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+                description: Unspecified response body
+          description: ''
+  /api/v1/inventory/low-stock/:
+    get:
+      operationId: inventory_low_stock_retrieve
+      summary: List low-stock products
+      tags:
+      - Inventory
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+                description: Unspecified response body
+          description: ''
+  /api/v1/inventory/stock-in/:
+    post:
+      operationId: inventory_stock_in_create
+      summary: Record stock-in transaction
+      tags:
+      - Inventory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StockMovementRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StockMovementRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StockMovementRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryTransaction'
+          description: ''
+  /api/v1/inventory/stock-out/:
+    post:
+      operationId: inventory_stock_out_create
+      summary: Record stock-out or damaged stock transaction
+      tags:
+      - Inventory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StockMovementRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StockMovementRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StockMovementRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryTransaction'
+          description: ''
+  /api/v1/inventory/transactions/:
+    get:
+      operationId: inventory_transactions_list
+      summary: List immutable inventory transactions
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: product
+        schema:
+          type: string
+          format: uuid
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: warehouse
+        schema:
+          type: string
+          format: uuid
+      tags:
+      - Inventory
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedInventoryTransactionList'
+          description: ''
+  /api/v1/inventory/transfer/:
+    post:
+      operationId: inventory_transfer_create
+      summary: Transfer stock atomically between two warehouses
+      tags:
+      - Inventory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StockTransferRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StockTransferRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StockTransferRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/inventory/warehouse-summary/:
+    get:
+      operationId: inventory_warehouse_summary_retrieve
+      summary: Aggregate stock summary per warehouse
+      tags:
+      - Inventory
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+                description: Unspecified response body
+          description: ''
+  /api/v1/notifications/:
+    get:
+      operationId: notifications_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - notifications
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedNotificationList'
+          description: ''
+  /api/v1/notifications/{id}/read/:
+    post:
+      operationId: notifications_read_create
+      summary: Mark single notification as read
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - Notifications
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Notification'
+          description: ''
+    patch:
+      operationId: notifications_read_partial_update
+      summary: Mark single notification as read
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - Notifications
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Notification'
+          description: ''
+  /api/v1/notifications/mark-all-read/:
+    post:
+      operationId: notifications_mark_all_read_create
+      summary: Mark all notifications as read
+      tags:
+      - Notifications
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/notifications/unread-count/:
+    get:
+      operationId: notifications_unread_count_retrieve
+      summary: Get unread notification count
+      tags:
+      - Notifications
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/orders/:
+    get:
+      operationId: orders_list
+      summary: List orders (isolated per customer)
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - Orders
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedOrderList'
+          description: ''
+    post:
+      operationId: orders_create
+      summary: Create order with server-side INR totals
+      tags:
+      - Orders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/OrderRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/OrderRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+          description: ''
+  /api/v1/orders/{id}/:
+    get:
+      operationId: orders_retrieve
+      summary: Retrieve order details and timeline
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - Orders
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+          description: ''
+  /api/v1/orders/{id}/cancel/:
+    post:
+      operationId: orders_cancel_create
+      summary: Cancel an eligible order
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - Orders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderCancelRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/OrderCancelRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/OrderCancelRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+          description: ''
+  /api/v1/orders/{id}/status/:
+    post:
+      operationId: orders_status_create
+      summary: Update order status following validated lifecycle transitions
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - Orders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderStatusUpdateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/OrderStatusUpdateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/OrderStatusUpdateRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+          description: ''
+    patch:
+      operationId: orders_status_partial_update
+      summary: Update order status following validated lifecycle transitions
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - Orders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedOrderStatusUpdateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedOrderStatusUpdateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedOrderStatusUpdateRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+          description: ''
+  /api/v1/orders/{id}/timeline/:
+    get:
+      operationId: orders_timeline_list
+      summary: Retrieve order lifecycle timeline
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - Orders
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedOrderStatusEventList'
+          description: ''
+  /api/v1/permissions/:
+    get:
+      operationId: permissions_list
+      summary: List granular RBAC permissions
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - Users & RBAC
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Permission'
+          description: ''
+  /api/v1/platform/summary/:
+    get:
+      operationId: platform_summary_retrieve
+      description: Database-backed Phase 1 operational summary for dashboards.
+      summary: Get database-backed Phase 1 platform summary
+      tags:
+      - Users & RBAC
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/product-categories/:
+    get:
+      operationId: product_categories_list
+      summary: List product categories
+      parameters:
+      - in: query
+        name: is_active
+        schema:
+          type: boolean
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - Products
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ProductCategory'
+          description: ''
+    post:
+      operationId: product_categories_create
+      summary: Create product category
+      tags:
+      - Products
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductCategoryRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProductCategoryRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProductCategoryRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductCategory'
+          description: ''
+  /api/v1/product-categories/{id}/:
+    get:
+      operationId: product_categories_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this product category.
+        required: true
+      tags:
+      - product-categories
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductCategory'
+          description: ''
+    put:
+      operationId: product_categories_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this product category.
+        required: true
+      tags:
+      - product-categories
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductCategoryRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProductCategoryRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProductCategoryRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductCategory'
+          description: ''
+    patch:
+      operationId: product_categories_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this product category.
+        required: true
+      tags:
+      - product-categories
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedProductCategoryRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedProductCategoryRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedProductCategoryRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductCategory'
+          description: ''
+    delete:
+      operationId: product_categories_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this product category.
+        required: true
+      tags:
+      - product-categories
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/products/:
+    get:
+      operationId: products_list
+      summary: List products in INR
+      parameters:
+      - in: query
+        name: category
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: is_active
+        schema:
+          type: boolean
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - Products
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedProductList'
+          description: ''
+    post:
+      operationId: products_create
+      summary: Create product
+      tags:
+      - Products
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProductRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProductRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+          description: ''
+  /api/v1/products/{id}/:
+    get:
+      operationId: products_retrieve
+      summary: Retrieve product details
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this product.
+        required: true
+      tags:
+      - Products
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+          description: ''
+    put:
+      operationId: products_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this product.
+        required: true
+      tags:
+      - products
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProductRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProductRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+          description: ''
+    patch:
+      operationId: products_partial_update
+      summary: Update product
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this product.
+        required: true
+      tags:
+      - Products
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedProductRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedProductRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedProductRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+          description: ''
+    delete:
+      operationId: products_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this product.
+        required: true
+      tags:
+      - products
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/purchase-orders/:
+    get:
+      operationId: purchase_orders_list
+      summary: List purchase orders in INR
+      parameters:
+      - in: query
+        name: destination_warehouse
+        schema:
+          type: string
+          format: uuid
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - approved
+          - cancelled
+          - draft
+          - ordered
+          - partially_received
+          - received
+          - submitted
+        description: |-
+          * `draft` - Draft
+          * `submitted` - Submitted
+          * `approved` - Approved
+          * `ordered` - Ordered
+          * `partially_received` - Partially Received
+          * `received` - Received
+          * `cancelled` - Cancelled
+      - in: query
+        name: supplier
+        schema:
+          type: string
+          format: uuid
+      tags:
+      - Procurement
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPurchaseOrderList'
+          description: ''
+    post:
+      operationId: purchase_orders_create
+      summary: Create purchase order
+      tags:
+      - Procurement
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PurchaseOrderRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PurchaseOrderRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PurchaseOrderRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PurchaseOrder'
+          description: ''
+  /api/v1/purchase-orders/{id}/:
+    get:
+      operationId: purchase_orders_retrieve
+      summary: Retrieve purchase order details
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this purchase order.
+        required: true
+      tags:
+      - Procurement
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PurchaseOrder'
+          description: ''
+  /api/v1/purchase-orders/{id}/approve/:
+    post:
+      operationId: purchase_orders_approve_create
+      summary: Approve a draft or submitted purchase order
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this purchase order.
+        required: true
+      tags:
+      - Procurement
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PurchaseOrderRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PurchaseOrderRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PurchaseOrderRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PurchaseOrder'
+          description: ''
+  /api/v1/purchase-orders/{id}/cancel/:
+    post:
+      operationId: purchase_orders_cancel_create
+      summary: Cancel an eligible purchase order
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this purchase order.
+        required: true
+      tags:
+      - Procurement
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PurchaseOrderRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PurchaseOrderRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PurchaseOrderRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PurchaseOrder'
+          description: ''
+  /api/v1/purchase-orders/{id}/receive/:
+    post:
+      operationId: purchase_orders_receive_create
+      summary: Receive PO goods atomically into warehouse inventory
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this purchase order.
+        required: true
+      tags:
+      - Procurement
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/POReceiveRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/POReceiveRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/POReceiveRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PurchaseOrder'
+          description: ''
+  /api/v1/roles/:
+    get:
+      operationId: roles_list
+      summary: List all RBAC roles
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - Users & RBAC
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Role'
+          description: ''
+  /api/v1/roles/{id}/:
+    get:
+      operationId: roles_retrieve
+      summary: Retrieve role details
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this role.
+        required: true
+      tags:
+      - Users & RBAC
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Role'
+          description: ''
+  /api/v1/shipments/:
+    get:
+      operationId: shipments_list
+      summary: List shipments (customer isolated)
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - Shipments
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedShipmentList'
+          description: ''
+    post:
+      operationId: shipments_create
+      summary: Create shipment
+      tags:
+      - Shipments
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShipmentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ShipmentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ShipmentRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Shipment'
+          description: ''
+  /api/v1/shipments/{id}/:
+    get:
+      operationId: shipments_retrieve
+      summary: Retrieve shipment details
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - Shipments
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Shipment'
+          description: ''
+    put:
+      operationId: shipments_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - shipments
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShipmentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ShipmentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ShipmentRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Shipment'
+          description: ''
+    patch:
+      operationId: shipments_partial_update
+      summary: Update shipment metadata
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - Shipments
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedShipmentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedShipmentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedShipmentRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Shipment'
+          description: ''
+    delete:
+      operationId: shipments_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - shipments
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/shipments/{id}/assign/:
+    post:
+      operationId: shipments_assign_create
+      summary: Assign a delivery employee and vehicle to a shipment
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - Shipments
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShipmentAssignRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ShipmentAssignRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ShipmentAssignRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Shipment'
+          description: ''
+  /api/v1/shipments/{id}/confirm-delivery/:
+    post:
+      operationId: shipments_confirm_delivery_create
+      summary: Confirm shipment delivery and sync related order
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - Shipments
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShipmentConfirmDeliveryRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ShipmentConfirmDeliveryRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ShipmentConfirmDeliveryRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Shipment'
+          description: ''
+  /api/v1/shipments/{id}/events/:
+    get:
+      operationId: shipments_events_retrieve
+      summary: Append a shipment tracking event and update status/location
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - Shipments
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShipmentEvent'
+          description: ''
+    post:
+      operationId: shipments_events_create
+      summary: Append a shipment tracking event and update status/location
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - Shipments
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShipmentEventWriteRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ShipmentEventWriteRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ShipmentEventWriteRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShipmentEvent'
+          description: ''
+  /api/v1/shipments/{id}/report-delay/:
+    post:
+      operationId: shipments_report_delay_create
+      summary: Report a shipment delay and optional revised ETA
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - Shipments
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShipmentDelayRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ShipmentDelayRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ShipmentDelayRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Shipment'
+          description: ''
+  /api/v1/shipments/{id}/tracking/:
+    get:
+      operationId: shipments_tracking_retrieve
+      summary: Get tracking details for an authorized shipment
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - Shipments
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Shipment'
+          description: ''
+  /api/v1/shipments/track/{tracking_id}/:
+    get:
+      operationId: shipments_track_retrieve
+      description: Public non-PII tracking endpoint by tracking_id.
+      summary: Public safe shipment tracking lookup (no PII)
+      parameters:
+      - in: path
+        name: tracking_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - Shipments
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicTracking'
+          description: ''
+  /api/v1/suppliers/:
+    get:
+      operationId: suppliers_list
+      summary: List Indian suppliers
+      parameters:
+      - in: query
+        name: category
+        schema:
+          type: string
+      - in: query
+        name: city
+        schema:
+          type: string
+      - in: query
+        name: is_active
+        schema:
+          type: boolean
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: state
+        schema:
+          type: string
+      tags:
+      - Suppliers
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSupplierList'
+          description: ''
+    post:
+      operationId: suppliers_create
+      summary: Register supplier
+      tags:
+      - Suppliers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SupplierRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SupplierRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SupplierRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Supplier'
+          description: ''
+  /api/v1/suppliers/{id}/:
+    get:
+      operationId: suppliers_retrieve
+      summary: Retrieve supplier details
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this supplier.
+        required: true
+      tags:
+      - Suppliers
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Supplier'
+          description: ''
+    put:
+      operationId: suppliers_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this supplier.
+        required: true
+      tags:
+      - suppliers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SupplierRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SupplierRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SupplierRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Supplier'
+          description: ''
+    patch:
+      operationId: suppliers_partial_update
+      summary: Update supplier
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this supplier.
+        required: true
+      tags:
+      - Suppliers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSupplierRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedSupplierRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedSupplierRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Supplier'
+          description: ''
+    delete:
+      operationId: suppliers_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this supplier.
+        required: true
+      tags:
+      - suppliers
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/suppliers/{id}/deliveries/:
+    get:
+      operationId: suppliers_deliveries_list
+      summary: List or record deliveries for a supplier
+      parameters:
+      - in: query
+        name: category
+        schema:
+          type: string
+      - in: query
+        name: city
+        schema:
+          type: string
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this supplier.
+        required: true
+      - in: query
+        name: is_active
+        schema:
+          type: boolean
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: state
+        schema:
+          type: string
+      tags:
+      - Suppliers
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSupplierDeliveryList'
+          description: ''
+    post:
+      operationId: suppliers_deliveries_create
+      summary: List or record deliveries for a supplier
+      parameters:
+      - in: query
+        name: category
+        schema:
+          type: string
+      - in: query
+        name: city
+        schema:
+          type: string
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this supplier.
+        required: true
+      - in: query
+        name: is_active
+        schema:
+          type: boolean
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: state
+        schema:
+          type: string
+      tags:
+      - Suppliers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SupplierRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SupplierRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SupplierRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSupplierDeliveryList'
+          description: ''
+  /api/v1/suppliers/{id}/scorecard/:
+    get:
+      operationId: suppliers_scorecard_retrieve
+      summary: Get weighted supplier performance scorecard
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this supplier.
+        required: true
+      tags:
+      - Suppliers
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/suppliers/compare/:
+    get:
+      operationId: suppliers_compare_retrieve
+      summary: Compare all active supplier scorecards
+      tags:
+      - Suppliers
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+                description: Unspecified response body
+          description: ''
+  /api/v1/support-tickets/:
+    get:
+      operationId: support_tickets_list
+      summary: List support tickets
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - Support
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSupportTicketList'
+          description: ''
+    post:
+      operationId: support_tickets_create
+      summary: Create support ticket
+      tags:
+      - Support
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SupportTicketRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SupportTicketRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SupportTicketRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupportTicket'
+          description: ''
+  /api/v1/support-tickets/{id}/:
+    get:
+      operationId: support_tickets_retrieve
+      summary: Retrieve support ticket
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - Support
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupportTicket'
+          description: ''
+    put:
+      operationId: support_tickets_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - support-tickets
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SupportTicketRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SupportTicketRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SupportTicketRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupportTicket'
+          description: ''
+    patch:
+      operationId: support_tickets_partial_update
+      summary: Update support ticket
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - Support
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSupportTicketRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedSupportTicketRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedSupportTicketRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupportTicket'
+          description: ''
+    delete:
+      operationId: support_tickets_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - support-tickets
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/users/:
+    get:
+      operationId: users_list
+      summary: List user accounts
+      parameters:
+      - in: query
+        name: employee_approval_status
+        schema:
+          type: string
+          enum:
+          - approved
+          - none
+          - pending
+          - rejected
+        description: |-
+          * `none` - Not Requested
+          * `pending` - Pending Approval
+          * `approved` - Approved
+          * `rejected` - Rejected
+      - in: query
+        name: is_active
+        schema:
+          type: boolean
+      - in: query
+        name: is_demo_account
+        schema:
+          type: boolean
+      - in: query
+        name: is_email_verified
+        schema:
+          type: boolean
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: role
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - Users & RBAC
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedUserSummaryList'
+          description: ''
+    post:
+      operationId: users_create
+      summary: Create user account (Admin)
+      tags:
+      - Users & RBAC
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminCreateUserRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminCreateUserRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminCreateUserRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminCreateUser'
+          description: ''
+  /api/v1/users/{id}/:
+    get:
+      operationId: users_retrieve
+      summary: Retrieve user account
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this user.
+        required: true
+      tags:
+      - Users & RBAC
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserSummary'
+          description: ''
+    patch:
+      operationId: users_partial_update
+      summary: Update user account (Admin)
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this user.
+        required: true
+      tags:
+      - Users & RBAC
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminUpdateUserRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminUpdateUserRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminUpdateUserRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminUpdateUser'
+          description: ''
+  /api/v1/users/{id}/roles/:
+    patch:
+      operationId: users_roles_partial_update
+      summary: Assign or replace roles for a user
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this user.
+        required: true
+      tags:
+      - Users & RBAC
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAssignRolesRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAssignRolesRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAssignRolesRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserSummary'
+          description: ''
+  /api/v1/warehouses/:
+    get:
+      operationId: warehouses_list
+      summary: List Indian warehouse locations
+      parameters:
+      - in: query
+        name: city
+        schema:
+          type: string
+      - in: query
+        name: is_active
+        schema:
+          type: boolean
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: state
+        schema:
+          type: string
+      tags:
+      - Warehouses
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedWarehouseList'
+          description: ''
+    post:
+      operationId: warehouses_create
+      summary: Create warehouse
+      tags:
+      - Warehouses
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WarehouseRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/WarehouseRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/WarehouseRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Warehouse'
+          description: ''
+  /api/v1/warehouses/{id}/:
+    get:
+      operationId: warehouses_retrieve
+      summary: Retrieve warehouse details
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this warehouse.
+        required: true
+      tags:
+      - Warehouses
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Warehouse'
+          description: ''
+    put:
+      operationId: warehouses_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this warehouse.
+        required: true
+      tags:
+      - warehouses
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WarehouseRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/WarehouseRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/WarehouseRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Warehouse'
+          description: ''
+    patch:
+      operationId: warehouses_partial_update
+      summary: Update warehouse
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this warehouse.
+        required: true
+      tags:
+      - Warehouses
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedWarehouseRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedWarehouseRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedWarehouseRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Warehouse'
+          description: ''
+    delete:
+      operationId: warehouses_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this warehouse.
+        required: true
+      tags:
+      - warehouses
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/warehouses/{id}/inventory/:
+    get:
+      operationId: warehouses_inventory_retrieve
+      summary: Get warehouse stock inventory
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this warehouse.
+        required: true
+      tags:
+      - Warehouses
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+                description: Unspecified response body
+          description: ''
+  /api/v1/warehouses/{id}/performance/:
+    get:
+      operationId: warehouses_performance_retrieve
+      summary: Get warehouse operational performance metrics
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this warehouse.
+        required: true
+      tags:
+      - Warehouses
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+components:
+  schemas:
+    AdminCreateUser:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 255
+        full_name:
+          type: string
+          maxLength: 150
+        phone:
+          type: string
+          maxLength: 32
+        company_name:
+          type: string
+          maxLength: 150
+        is_active:
+          type: boolean
+        is_email_verified:
+          type: boolean
+        roles:
+          type: array
+          items:
+            type: string
+        department:
+          type: string
+          default: ''
+        job_title:
+          type: string
+          default: ''
+        employee_code:
+          type: string
+          default: ''
+      required:
+      - email
+      - full_name
+    AdminCreateUserRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+          maxLength: 255
+        full_name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        phone:
+          type: string
+          maxLength: 32
+        company_name:
+          type: string
+          maxLength: 150
+        password:
+          type: string
+          writeOnly: true
+          minLength: 8
+        is_active:
+          type: boolean
+        is_email_verified:
+          type: boolean
+        roles:
+          type: array
+          items:
+            type: string
+            minLength: 1
+        department:
+          type: string
+          default: ''
+        job_title:
+          type: string
+          default: ''
+        employee_code:
+          type: string
+          default: ''
+      required:
+      - email
+      - full_name
+      - password
+    AdminUpdateUser:
+      type: object
+      properties:
+        full_name:
+          type: string
+          maxLength: 150
+        phone:
+          type: string
+          maxLength: 32
+        company_name:
+          type: string
+          maxLength: 150
+        is_active:
+          type: boolean
+        is_email_verified:
+          type: boolean
+        employee_approval_status:
+          $ref: '#/components/schemas/EmployeeApprovalStatusEnum'
+        department:
+          type: string
+        job_title:
+          type: string
+        employee_code:
+          type: string
+          nullable: true
+      required:
+      - full_name
+    AuditLog:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        actor:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        actor_email:
+          type: string
+          format: email
+          readOnly: true
+        actor_name:
+          type: string
+          readOnly: true
+        action:
+          type: string
+          readOnly: true
+        category:
+          allOf:
+          - $ref: '#/components/schemas/AuditLogCategoryEnum'
+          readOnly: true
+        resource_type:
+          type: string
+          readOnly: true
+        resource_id:
+          type: string
+          readOnly: true
+        summary:
+          type: string
+          readOnly: true
+        metadata:
+          readOnly: true
+        ip_address:
+          type: string
+          readOnly: true
+          nullable: true
+        user_agent:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - action
+      - actor
+      - actor_email
+      - actor_name
+      - category
+      - created_at
+      - id
+      - ip_address
+      - metadata
+      - resource_id
+      - resource_type
+      - summary
+      - user_agent
+    AuditLogCategoryEnum:
+      enum:
+      - auth
+      - user
+      - rbac
+      - system
+      - order
+      - shipment
+      - inventory
+      - supplier
+      - procurement
+      type: string
+      description: |-
+        * `auth` - Authentication
+        * `user` - User Management
+        * `rbac` - Roles & Permissions
+        * `system` - System
+        * `order` - Orders
+        * `shipment` - Shipments
+        * `inventory` - Inventory
+        * `supplier` - Suppliers
+        * `procurement` - Procurement
+    AuthTokenResponse:
+      type: object
+      properties:
+        access:
+          type: string
+        refresh:
+          type: string
+        user:
+          $ref: '#/components/schemas/UserSummary'
+      required:
+      - access
+      - refresh
+      - user
+    ChangePasswordRequest:
+      type: object
+      properties:
+        current_password:
+          type: string
+          writeOnly: true
+          minLength: 1
+        new_password:
+          type: string
+          writeOnly: true
+          minLength: 8
+        confirm_password:
+          type: string
+          writeOnly: true
+          minLength: 8
+      required:
+      - confirm_password
+      - current_password
+      - new_password
+    CustomerProfile:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        user:
+          type: string
+          format: uuid
+        user_email:
+          type: string
+          format: email
+          readOnly: true
+        user_name:
+          type: string
+          readOnly: true
+        customer_code:
+          type: string
+          readOnly: true
+        phone:
+          type: string
+          maxLength: 16
+        phone_display:
+          type: string
+          readOnly: true
+        company_name:
+          type: string
+          maxLength: 150
+        gst_number:
+          type: string
+          maxLength: 20
+        billing_address:
+          type: string
+        billing_pin_code:
+          type: string
+          maxLength: 6
+        address_line1:
+          type: string
+          maxLength: 255
+        address_line2:
+          type: string
+          maxLength: 255
+        locality:
+          type: string
+          maxLength: 120
+        city:
+          type: string
+          maxLength: 100
+        district:
+          type: string
+          maxLength: 100
+        state:
+          type: string
+          maxLength: 100
+        pin_code:
+          type: string
+          maxLength: 6
+        country:
+          type: string
+          maxLength: 60
+        formatted_address:
+          type: string
+          readOnly: true
+        is_active:
+          type: boolean
+        notes:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - customer_code
+      - formatted_address
+      - id
+      - phone_display
+      - updated_at
+      - user
+      - user_email
+      - user_name
+    CustomerProfileRequest:
+      type: object
+      properties:
+        user:
+          type: string
+          format: uuid
+        phone:
+          type: string
+          maxLength: 16
+        company_name:
+          type: string
+          maxLength: 150
+        gst_number:
+          type: string
+          maxLength: 20
+        billing_address:
+          type: string
+        billing_pin_code:
+          type: string
+          maxLength: 6
+        address_line1:
+          type: string
+          maxLength: 255
+        address_line2:
+          type: string
+          maxLength: 255
+        locality:
+          type: string
+          maxLength: 120
+        city:
+          type: string
+          minLength: 1
+          maxLength: 100
+        district:
+          type: string
+          maxLength: 100
+        state:
+          type: string
+          minLength: 1
+          maxLength: 100
+        pin_code:
+          type: string
+          maxLength: 6
+        country:
+          type: string
+          minLength: 1
+          maxLength: 60
+        is_active:
+          type: boolean
+        notes:
+          type: string
+      required:
+      - user
+    EmployeeApprovalStatusEnum:
+      enum:
+      - none
+      - pending
+      - approved
+      - rejected
+      type: string
+      description: |-
+        * `none` - Not Requested
+        * `pending` - Pending Approval
+        * `approved` - Approved
+        * `rejected` - Rejected
+    EmployeeProfile:
+      type: object
+      properties:
+        employee_code:
+          type: string
+          nullable: true
+          maxLength: 32
+        department:
+          type: string
+          maxLength: 100
+        job_title:
+          type: string
+          maxLength: 100
+        manager:
+          type: string
+          format: uuid
+          nullable: true
+        hired_at:
+          type: string
+          format: date
+          nullable: true
+    ForgotPasswordRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+      required:
+      - email
+    Inventory:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        product:
+          type: string
+          format: uuid
+        product_sku:
+          type: string
+          readOnly: true
+        product_name:
+          type: string
+          readOnly: true
+        unit_of_measurement:
+          type: string
+          readOnly: true
+        warehouse:
+          type: string
+          format: uuid
+        warehouse_code:
+          type: string
+          readOnly: true
+        warehouse_name:
+          type: string
+          readOnly: true
+        warehouse_city:
+          type: string
+          readOnly: true
+        current_stock:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        reserved_stock:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        available_stock:
+          type: integer
+          readOnly: true
+        minimum_stock:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        maximum_stock:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        reorder_level:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        stock_status:
+          type: string
+          readOnly: true
+        stock_value_inr:
+          type: string
+          readOnly: true
+        stock_value_display:
+          type: string
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - available_stock
+      - id
+      - product
+      - product_name
+      - product_sku
+      - stock_status
+      - stock_value_display
+      - stock_value_inr
+      - unit_of_measurement
+      - updated_at
+      - warehouse
+      - warehouse_city
+      - warehouse_code
+      - warehouse_name
+    InventoryTransaction:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        product:
+          type: string
+          format: uuid
+        product_sku:
+          type: string
+          readOnly: true
+        product_name:
+          type: string
+          readOnly: true
+        warehouse:
+          type: string
+          format: uuid
+        warehouse_code:
+          type: string
+          readOnly: true
+        warehouse_name:
+          type: string
+          readOnly: true
+        transaction_type:
+          $ref: '#/components/schemas/TransactionTypeEnum'
+        quantity:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+          description: Signed quantity change where applicable; positive magnitude
+            for movement.
+        previous_stock:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        updated_stock:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        reference_number:
+          type: string
+          maxLength: 64
+        related_order_id:
+          type: string
+          maxLength: 64
+        related_po_id:
+          type: string
+          maxLength: 64
+        reason:
+          type: string
+          maxLength: 255
+        performed_by:
+          type: string
+          format: uuid
+          nullable: true
+        performed_by_name:
+          type: string
+          readOnly: true
+          default: System
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        timestamp_display:
+          type: string
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - performed_by_name
+      - previous_stock
+      - product
+      - product_name
+      - product_sku
+      - quantity
+      - timestamp_display
+      - transaction_type
+      - updated_stock
+      - warehouse
+      - warehouse_code
+      - warehouse_name
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+      required:
+      - email
+      - password
+    LogoutRequest:
+      type: object
+      properties:
+        refresh:
+          type: string
+          minLength: 1
+      required:
+      - refresh
+    NewStatusEnum:
+      enum:
+      - created
+      - confirmed
+      - packed
+      - dispatched
+      - in_transit
+      - out_for_delivery
+      - delivered
+      - delayed
+      - failed
+      - cancelled
+      type: string
+      description: |-
+        * `created` - Created
+        * `confirmed` - Confirmed
+        * `packed` - Packed
+        * `dispatched` - Dispatched
+        * `in_transit` - In Transit
+        * `out_for_delivery` - Out for Delivery
+        * `delivered` - Delivered
+        * `delayed` - Delayed
+        * `failed` - Failed
+        * `cancelled` - Cancelled
+    Notification:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        message:
+          type: string
+          readOnly: true
+        category:
+          allOf:
+          - $ref: '#/components/schemas/NotificationCategoryEnum'
+          readOnly: true
+        severity:
+          allOf:
+          - $ref: '#/components/schemas/SeverityEnum'
+          readOnly: true
+        related_object_type:
+          type: string
+          readOnly: true
+        related_object_id:
+          type: string
+          readOnly: true
+        is_read:
+          type: boolean
+          readOnly: true
+        read_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        created_at_display:
+          type: string
+          readOnly: true
+      required:
+      - category
+      - created_at
+      - created_at_display
+      - id
+      - is_read
+      - message
+      - read_at
+      - related_object_id
+      - related_object_type
+      - severity
+      - title
+    NotificationCategoryEnum:
+      enum:
+      - orders
+      - shipments
+      - inventory
+      - suppliers
+      - procurement
+      - warehouses
+      - ai
+      - system
+      type: string
+      description: |-
+        * `orders` - Orders
+        * `shipments` - Shipments
+        * `inventory` - Inventory
+        * `suppliers` - Suppliers
+        * `procurement` - Procurement
+        * `warehouses` - Warehouses
+        * `ai` - AI Recommendations
+        * `system` - System Alerts
+    Order:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        order_number:
+          type: string
+          maxLength: 32
+        customer:
+          type: string
+          format: uuid
+        customer_code:
+          type: string
+          readOnly: true
+        customer_name:
+          type: string
+          readOnly: true
+        customer_company:
+          type: string
+          readOnly: true
+        contact_phone:
+          type: string
+          maxLength: 16
+        contact_phone_display:
+          type: string
+          readOnly: true
+        address_line1:
+          type: string
+          maxLength: 255
+        address_line2:
+          type: string
+          maxLength: 255
+        locality:
+          type: string
+          maxLength: 120
+        city:
+          type: string
+          maxLength: 100
+        district:
+          type: string
+          maxLength: 100
+        state:
+          type: string
+          maxLength: 100
+        pin_code:
+          type: string
+          maxLength: 6
+        country:
+          type: string
+          maxLength: 60
+        formatted_address:
+          type: string
+          readOnly: true
+        status:
+          $ref: '#/components/schemas/Status1bcEnum'
+        allowed_next_statuses:
+          type: array
+          items:
+            type: string
+          readOnly: true
+        currency:
+          type: string
+          maxLength: 3
+        subtotal_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        subtotal_display:
+          type: string
+          readOnly: true
+        tax_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        tax_display:
+          type: string
+          readOnly: true
+        total_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        total_display:
+          type: string
+          readOnly: true
+        expected_delivery_date:
+          type: string
+          format: date
+          nullable: true
+        expected_delivery_display:
+          type: string
+          readOnly: true
+        order_date:
+          type: string
+          format: date-time
+        order_date_display:
+          type: string
+          readOnly: true
+        notes:
+          type: string
+        cancellation_reason:
+          type: string
+          maxLength: 255
+        inventory_reserved:
+          type: boolean
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItemRead'
+          readOnly: true
+        timeline:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderStatusEvent'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - allowed_next_statuses
+      - contact_phone_display
+      - created_at
+      - customer
+      - customer_code
+      - customer_company
+      - customer_name
+      - expected_delivery_display
+      - formatted_address
+      - id
+      - items
+      - order_date_display
+      - order_number
+      - subtotal_display
+      - tax_display
+      - timeline
+      - total_display
+      - updated_at
+    OrderCancelRequest:
+      type: object
+      properties:
+        reason:
+          type: string
+          default: Cancelled by user.
+    OrderItemRead:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        product:
+          type: string
+          format: uuid
+        product_sku:
+          type: string
+          readOnly: true
+        product_name:
+          type: string
+          readOnly: true
+        unit_of_measurement:
+          type: string
+          readOnly: true
+        quantity:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        unit_price_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        unit_price_display:
+          type: string
+          readOnly: true
+        gst_rate:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+        tax_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        line_total_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        line_total_display:
+          type: string
+          readOnly: true
+      required:
+      - id
+      - line_total_display
+      - line_total_inr
+      - product
+      - product_name
+      - product_sku
+      - quantity
+      - unit_of_measurement
+      - unit_price_display
+      - unit_price_inr
+    OrderItemReadRequest:
+      type: object
+      properties:
+        product:
+          type: string
+          format: uuid
+        quantity:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        unit_price_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        gst_rate:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+        tax_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        line_total_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+      required:
+      - line_total_inr
+      - product
+      - quantity
+      - unit_price_inr
+    OrderRequest:
+      type: object
+      properties:
+        order_number:
+          type: string
+          minLength: 1
+          maxLength: 32
+        customer:
+          type: string
+          format: uuid
+        contact_phone:
+          type: string
+          maxLength: 16
+        address_line1:
+          type: string
+          maxLength: 255
+        address_line2:
+          type: string
+          maxLength: 255
+        locality:
+          type: string
+          maxLength: 120
+        city:
+          type: string
+          minLength: 1
+          maxLength: 100
+        district:
+          type: string
+          maxLength: 100
+        state:
+          type: string
+          minLength: 1
+          maxLength: 100
+        pin_code:
+          type: string
+          maxLength: 6
+        country:
+          type: string
+          minLength: 1
+          maxLength: 60
+        status:
+          $ref: '#/components/schemas/Status1bcEnum'
+        currency:
+          type: string
+          minLength: 1
+          maxLength: 3
+        subtotal_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        tax_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        total_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        expected_delivery_date:
+          type: string
+          format: date
+          nullable: true
+        order_date:
+          type: string
+          format: date-time
+        notes:
+          type: string
+        cancellation_reason:
+          type: string
+          maxLength: 255
+        inventory_reserved:
+          type: boolean
+      required:
+      - customer
+      - order_number
+    OrderStatusEvent:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        previous_status:
+          type: string
+          maxLength: 20
+        new_status:
+          type: string
+          maxLength: 20
+        note:
+          type: string
+          maxLength: 255
+        changed_by:
+          type: string
+          format: uuid
+          nullable: true
+        changed_by_name:
+          type: string
+          readOnly: true
+          default: System
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        timestamp_display:
+          type: string
+          readOnly: true
+      required:
+      - changed_by_name
+      - created_at
+      - id
+      - new_status
+      - timestamp_display
+    OrderStatusEventRequest:
+      type: object
+      properties:
+        previous_status:
+          type: string
+          maxLength: 20
+        new_status:
+          type: string
+          minLength: 1
+          maxLength: 20
+        note:
+          type: string
+          maxLength: 255
+        changed_by:
+          type: string
+          format: uuid
+          nullable: true
+      required:
+      - new_status
+    OrderStatusUpdateRequest:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/Status1bcEnum'
+        note:
+          type: string
+          default: ''
+      required:
+      - status
+    POReceiveItemRequest:
+      type: object
+      properties:
+        item_id:
+          type: string
+          format: uuid
+        received_quantity:
+          type: integer
+          minimum: 1
+        rejected_quantity:
+          type: integer
+          minimum: 0
+          default: 0
+      required:
+      - item_id
+      - received_quantity
+    POReceiveRequest:
+      type: object
+      properties:
+        actual_delivery_date:
+          type: string
+          format: date
+        quality_notes:
+          type: string
+          default: ''
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/POReceiveItemRequest'
+      required:
+      - items
+    PaginatedAuditLogList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuditLog'
+    PaginatedCustomerProfileList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/CustomerProfile'
+    PaginatedInventoryList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Inventory'
+    PaginatedInventoryTransactionList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/InventoryTransaction'
+    PaginatedNotificationList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Notification'
+    PaginatedOrderList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Order'
+    PaginatedOrderStatusEventList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderStatusEvent'
+    PaginatedProductList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Product'
+    PaginatedPurchaseOrderList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/PurchaseOrder'
+    PaginatedShipmentList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Shipment'
+    PaginatedSupplierDeliveryList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/SupplierDelivery'
+    PaginatedSupplierList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Supplier'
+    PaginatedSupportTicketList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/SupportTicket'
+    PaginatedUserSummaryList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/UserSummary'
+    PaginatedWarehouseList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Warehouse'
+    PatchedAdminUpdateUserRequest:
+      type: object
+      properties:
+        full_name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        phone:
+          type: string
+          maxLength: 32
+        company_name:
+          type: string
+          maxLength: 150
+        is_active:
+          type: boolean
+        is_email_verified:
+          type: boolean
+        employee_approval_status:
+          $ref: '#/components/schemas/EmployeeApprovalStatusEnum'
+        department:
+          type: string
+        job_title:
+          type: string
+        employee_code:
+          type: string
+          nullable: true
+    PatchedAssignRolesRequest:
+      type: object
+      properties:
+        roles:
+          type: array
+          items:
+            type: string
+            minLength: 1
+    PatchedCustomerProfileRequest:
+      type: object
+      properties:
+        user:
+          type: string
+          format: uuid
+        phone:
+          type: string
+          maxLength: 16
+        company_name:
+          type: string
+          maxLength: 150
+        gst_number:
+          type: string
+          maxLength: 20
+        billing_address:
+          type: string
+        billing_pin_code:
+          type: string
+          maxLength: 6
+        address_line1:
+          type: string
+          maxLength: 255
+        address_line2:
+          type: string
+          maxLength: 255
+        locality:
+          type: string
+          maxLength: 120
+        city:
+          type: string
+          minLength: 1
+          maxLength: 100
+        district:
+          type: string
+          maxLength: 100
+        state:
+          type: string
+          minLength: 1
+          maxLength: 100
+        pin_code:
+          type: string
+          maxLength: 6
+        country:
+          type: string
+          minLength: 1
+          maxLength: 60
+        is_active:
+          type: boolean
+        notes:
+          type: string
+    PatchedOrderStatusUpdateRequest:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/Status1bcEnum'
+        note:
+          type: string
+          default: ''
+    PatchedProductCategoryRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        slug:
+          type: string
+          minLength: 1
+          maxLength: 110
+          pattern: ^[-a-zA-Z0-9_]+$
+        description:
+          type: string
+        is_active:
+          type: boolean
+    PatchedProductRequest:
+      type: object
+      properties:
+        sku:
+          type: string
+          minLength: 1
+          maxLength: 48
+        name:
+          type: string
+          minLength: 1
+          maxLength: 180
+        description:
+          type: string
+        category:
+          type: string
+          format: uuid
+        image_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        unit_of_measurement:
+          type: string
+          minLength: 1
+          maxLength: 32
+        selling_price_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        cost_price_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        gst_rate:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          description: Applicable Indian GST percentage (e.g., 12% for paper products).
+        gsm_weight:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          nullable: true
+          description: Paper GSM rating if applicable.
+        is_active:
+          type: boolean
+    PatchedProfileUpdateRequest:
+      type: object
+      properties:
+        full_name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        phone:
+          type: string
+          maxLength: 32
+        company_name:
+          type: string
+          maxLength: 150
+    PatchedShipmentRequest:
+      type: object
+      properties:
+        order:
+          type: string
+          format: uuid
+          nullable: true
+        customer:
+          type: string
+          format: uuid
+        origin_warehouse:
+          type: string
+          format: uuid
+        contact_phone:
+          type: string
+          maxLength: 16
+        address_line1:
+          type: string
+          maxLength: 255
+        address_line2:
+          type: string
+          maxLength: 255
+        locality:
+          type: string
+          maxLength: 120
+        city:
+          type: string
+          minLength: 1
+          maxLength: 100
+        district:
+          type: string
+          maxLength: 100
+        state:
+          type: string
+          minLength: 1
+          maxLength: 100
+        pin_code:
+          type: string
+          maxLength: 6
+        country:
+          type: string
+          minLength: 1
+          maxLength: 60
+        origin_lat:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        origin_lng:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        dest_lat:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        dest_lng:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        current_location_name:
+          type: string
+          maxLength: 160
+        current_lat:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        current_lng:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        is_simulated_tracking:
+          type: boolean
+          description: True when coordinates are simulated for demonstration (not
+            live GPS hardware).
+        estimated_distance_km:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+          nullable: true
+        assigned_to:
+          type: string
+          format: uuid
+          nullable: true
+        vehicle_number:
+          type: string
+          maxLength: 32
+        priority:
+          $ref: '#/components/schemas/Priority627Enum'
+        status:
+          $ref: '#/components/schemas/Status4e1Enum'
+        expected_delivery_date:
+          type: string
+          format: date
+          nullable: true
+        delay_reason:
+          type: string
+          maxLength: 255
+        delivery_notes:
+          type: string
+    PatchedSupplierRequest:
+      type: object
+      properties:
+        supplier_code:
+          type: string
+          minLength: 1
+          maxLength: 24
+        name:
+          type: string
+          minLength: 1
+          maxLength: 180
+        contact_person:
+          type: string
+          maxLength: 120
+        phone:
+          type: string
+          maxLength: 16
+        email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        gst_number:
+          type: string
+          maxLength: 20
+        category:
+          type: string
+          minLength: 1
+          maxLength: 80
+        address_line1:
+          type: string
+          maxLength: 255
+        address_line2:
+          type: string
+          maxLength: 255
+        locality:
+          type: string
+          maxLength: 120
+        city:
+          type: string
+          minLength: 1
+          maxLength: 100
+        district:
+          type: string
+          maxLength: 100
+        state:
+          type: string
+          minLength: 1
+          maxLength: 100
+        pin_code:
+          type: string
+          maxLength: 6
+        country:
+          type: string
+          minLength: 1
+          maxLength: 60
+        is_active:
+          type: boolean
+        is_demo_supplier:
+          type: boolean
+        notes:
+          type: string
+    PatchedSupportTicketRequest:
+      type: object
+      properties:
+        subject:
+          type: string
+          minLength: 1
+          maxLength: 180
+        description:
+          type: string
+          minLength: 1
+        priority:
+          $ref: '#/components/schemas/SupportTicketPriorityEnum'
+        status:
+          $ref: '#/components/schemas/SupportTicketStatusEnum'
+        assigned_to:
+          type: string
+          format: uuid
+          nullable: true
+        resolution_notes:
+          type: string
+    PatchedWarehouseRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 24
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        contact_phone:
+          type: string
+          maxLength: 16
+        address_line1:
+          type: string
+          maxLength: 255
+        address_line2:
+          type: string
+          maxLength: 255
+        locality:
+          type: string
+          maxLength: 120
+        city:
+          type: string
+          minLength: 1
+          maxLength: 100
+        district:
+          type: string
+          maxLength: 100
+        state:
+          type: string
+          minLength: 1
+          maxLength: 100
+        pin_code:
+          type: string
+          maxLength: 6
+        country:
+          type: string
+          minLength: 1
+          maxLength: 60
+        latitude:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        longitude:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        manager:
+          type: string
+          format: uuid
+          nullable: true
+        total_capacity_units:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          description: Maximum storage capacity in standard paper units (reams/cartons).
+        is_active:
+          type: boolean
+    Permission:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        codename:
+          type: string
+          maxLength: 80
+        module:
+          type: string
+          maxLength: 40
+        description:
+          type: string
+          maxLength: 255
+      required:
+      - codename
+      - description
+      - id
+      - module
+    Priority627Enum:
+      enum:
+      - low
+      - standard
+      - high
+      - express
+      type: string
+      description: |-
+        * `low` - Low
+        * `standard` - Standard
+        * `high` - High
+        * `express` - Express
+    Product:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        sku:
+          type: string
+          maxLength: 48
+        name:
+          type: string
+          maxLength: 180
+        description:
+          type: string
+        category:
+          type: string
+          format: uuid
+        category_name:
+          type: string
+          readOnly: true
+        image_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        unit_of_measurement:
+          type: string
+          maxLength: 32
+        selling_price_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        cost_price_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        gst_rate:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          description: Applicable Indian GST percentage (e.g., 12% for paper products).
+        currency:
+          type: string
+          readOnly: true
+        price_display:
+          type: string
+          readOnly: true
+        gsm_weight:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          nullable: true
+          description: Paper GSM rating if applicable.
+        available_stock:
+          type: integer
+          nullable: true
+          readOnly: true
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - available_stock
+      - category
+      - category_name
+      - created_at
+      - currency
+      - id
+      - name
+      - price_display
+      - selling_price_inr
+      - sku
+      - updated_at
+    ProductCategory:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        slug:
+          type: string
+          maxLength: 110
+          pattern: ^[-a-zA-Z0-9_]+$
+        description:
+          type: string
+        is_active:
+          type: boolean
+        product_count:
+          type: integer
+          readOnly: true
+          default: 0
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - name
+      - product_count
+      - slug
+      - updated_at
+    ProductCategoryRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        slug:
+          type: string
+          minLength: 1
+          maxLength: 110
+          pattern: ^[-a-zA-Z0-9_]+$
+        description:
+          type: string
+        is_active:
+          type: boolean
+      required:
+      - name
+      - slug
+    ProductRequest:
+      type: object
+      properties:
+        sku:
+          type: string
+          minLength: 1
+          maxLength: 48
+        name:
+          type: string
+          minLength: 1
+          maxLength: 180
+        description:
+          type: string
+        category:
+          type: string
+          format: uuid
+        image_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        unit_of_measurement:
+          type: string
+          minLength: 1
+          maxLength: 32
+        selling_price_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        cost_price_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        gst_rate:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          description: Applicable Indian GST percentage (e.g., 12% for paper products).
+        gsm_weight:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          nullable: true
+          description: Paper GSM rating if applicable.
+        is_active:
+          type: boolean
+      required:
+      - category
+      - name
+      - selling_price_inr
+      - sku
+    PublicTracking:
+      type: object
+      description: Public tracking exposes ONLY safe non-PII delivery metadata.
+      properties:
+        tracking_id:
+          type: string
+          maxLength: 32
+        status:
+          $ref: '#/components/schemas/Status4e1Enum'
+        priority:
+          $ref: '#/components/schemas/Priority627Enum'
+        origin_city:
+          type: string
+          readOnly: true
+        origin_state:
+          type: string
+          readOnly: true
+        city:
+          type: string
+          maxLength: 100
+        state:
+          type: string
+          maxLength: 100
+        current_location_name:
+          type: string
+          maxLength: 160
+        origin_lat:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        origin_lng:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        dest_lat:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        dest_lng:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        current_lat:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        current_lng:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        is_simulated_tracking:
+          type: boolean
+          description: True when coordinates are simulated for demonstration (not
+            live GPS hardware).
+        estimated_distance_km:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+          nullable: true
+        expected_delivery_date:
+          type: string
+          format: date
+          nullable: true
+        expected_delivery_display:
+          type: string
+          readOnly: true
+        delay_reason:
+          type: string
+          maxLength: 255
+        events:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+          readOnly: true
+      required:
+      - events
+      - expected_delivery_display
+      - origin_city
+      - origin_state
+      - tracking_id
+    PurchaseOrder:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        po_number:
+          type: string
+          maxLength: 32
+        supplier:
+          type: string
+          format: uuid
+        supplier_code:
+          type: string
+          readOnly: true
+        supplier_name:
+          type: string
+          readOnly: true
+        destination_warehouse:
+          type: string
+          format: uuid
+        warehouse_code:
+          type: string
+          readOnly: true
+        warehouse_name:
+          type: string
+          readOnly: true
+        approved_by:
+          type: string
+          format: uuid
+          nullable: true
+        approved_by_name:
+          type: string
+          readOnly: true
+          default: ''
+        order_date:
+          type: string
+          format: date
+        order_date_display:
+          type: string
+          readOnly: true
+        expected_delivery_date:
+          type: string
+          format: date
+        expected_delivery_display:
+          type: string
+          readOnly: true
+        status:
+          $ref: '#/components/schemas/PurchaseOrderStatusEnum'
+        currency:
+          type: string
+          maxLength: 3
+        subtotal_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        subtotal_display:
+          type: string
+          readOnly: true
+        tax_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        tax_display:
+          type: string
+          readOnly: true
+        total_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        total_display:
+          type: string
+          readOnly: true
+        notes:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/PurchaseOrderItemRead'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - approved_by_name
+      - created_at
+      - destination_warehouse
+      - expected_delivery_date
+      - expected_delivery_display
+      - id
+      - items
+      - order_date_display
+      - po_number
+      - subtotal_display
+      - supplier
+      - supplier_code
+      - supplier_name
+      - tax_display
+      - total_display
+      - updated_at
+      - warehouse_code
+      - warehouse_name
+    PurchaseOrderItemRead:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        product:
+          type: string
+          format: uuid
+        product_sku:
+          type: string
+          readOnly: true
+        product_name:
+          type: string
+          readOnly: true
+        ordered_quantity:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        received_quantity:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        outstanding_quantity:
+          type: integer
+          readOnly: true
+        unit_cost_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        gst_rate:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+        tax_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        line_total_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        line_total_display:
+          type: string
+          readOnly: true
+      required:
+      - id
+      - line_total_display
+      - line_total_inr
+      - ordered_quantity
+      - outstanding_quantity
+      - product
+      - product_name
+      - product_sku
+      - unit_cost_inr
+    PurchaseOrderItemReadRequest:
+      type: object
+      properties:
+        product:
+          type: string
+          format: uuid
+        ordered_quantity:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+        received_quantity:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        unit_cost_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        gst_rate:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+        tax_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        line_total_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+      required:
+      - line_total_inr
+      - ordered_quantity
+      - product
+      - unit_cost_inr
+    PurchaseOrderRequest:
+      type: object
+      properties:
+        po_number:
+          type: string
+          minLength: 1
+          maxLength: 32
+        supplier:
+          type: string
+          format: uuid
+        destination_warehouse:
+          type: string
+          format: uuid
+        approved_by:
+          type: string
+          format: uuid
+          nullable: true
+        order_date:
+          type: string
+          format: date
+        expected_delivery_date:
+          type: string
+          format: date
+        status:
+          $ref: '#/components/schemas/PurchaseOrderStatusEnum'
+        currency:
+          type: string
+          minLength: 1
+          maxLength: 3
+        subtotal_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        tax_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        total_inr:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+        notes:
+          type: string
+      required:
+      - destination_warehouse
+      - expected_delivery_date
+      - po_number
+      - supplier
+    PurchaseOrderStatusEnum:
+      enum:
+      - draft
+      - submitted
+      - approved
+      - ordered
+      - partially_received
+      - received
+      - cancelled
+      type: string
+      description: |-
+        * `draft` - Draft
+        * `submitted` - Submitted
+        * `approved` - Approved
+        * `ordered` - Ordered
+        * `partially_received` - Partially Received
+        * `received` - Received
+        * `cancelled` - Cancelled
+    RegisterRequest:
+      type: object
+      description: Public registration ALWAYS creates a customer account; optional
+        employee request requires approval.
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+          maxLength: 255
+        full_name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        phone:
+          type: string
+          maxLength: 32
+        company_name:
+          type: string
+          maxLength: 150
+        password:
+          type: string
+          writeOnly: true
+          minLength: 8
+        confirm_password:
+          type: string
+          writeOnly: true
+          minLength: 8
+        request_employee_access:
+          type: boolean
+          default: false
+      required:
+      - confirm_password
+      - email
+      - full_name
+      - password
+    ResetPasswordRequest:
+      type: object
+      properties:
+        token:
+          type: string
+          minLength: 1
+        new_password:
+          type: string
+          writeOnly: true
+          minLength: 8
+        confirm_password:
+          type: string
+          writeOnly: true
+          minLength: 8
+      required:
+      - confirm_password
+      - new_password
+      - token
+    Role:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 40
+        name:
+          type: string
+          maxLength: 80
+        description:
+          type: string
+        is_system_role:
+          type: boolean
+        permissions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Permission'
+          readOnly: true
+        user_count:
+          type: integer
+          readOnly: true
+          default: 0
+      required:
+      - code
+      - id
+      - name
+      - permissions
+      - user_count
+    SeverityEnum:
+      enum:
+      - info
+      - success
+      - warning
+      - critical
+      type: string
+      description: |-
+        * `info` - Info
+        * `success` - Success
+        * `warning` - Warning
+        * `critical` - Critical
+    Shipment:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        tracking_id:
+          type: string
+          readOnly: true
+        order:
+          type: string
+          format: uuid
+          nullable: true
+        order_number:
+          type: string
+          readOnly: true
+          default: ''
+        customer:
+          type: string
+          format: uuid
+        customer_code:
+          type: string
+          readOnly: true
+        customer_name:
+          type: string
+          readOnly: true
+        origin_warehouse:
+          type: string
+          format: uuid
+        origin_warehouse_code:
+          type: string
+          readOnly: true
+        origin_warehouse_name:
+          type: string
+          readOnly: true
+        origin_city:
+          type: string
+          readOnly: true
+        contact_phone:
+          type: string
+          maxLength: 16
+        contact_phone_display:
+          type: string
+          readOnly: true
+        address_line1:
+          type: string
+          maxLength: 255
+        address_line2:
+          type: string
+          maxLength: 255
+        locality:
+          type: string
+          maxLength: 120
+        city:
+          type: string
+          maxLength: 100
+        district:
+          type: string
+          maxLength: 100
+        state:
+          type: string
+          maxLength: 100
+        pin_code:
+          type: string
+          maxLength: 6
+        country:
+          type: string
+          maxLength: 60
+        formatted_address:
+          type: string
+          readOnly: true
+        origin_lat:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        origin_lng:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        dest_lat:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        dest_lng:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        current_location_name:
+          type: string
+          maxLength: 160
+        current_lat:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        current_lng:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        is_simulated_tracking:
+          type: boolean
+          description: True when coordinates are simulated for demonstration (not
+            live GPS hardware).
+        estimated_distance_km:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+          nullable: true
+        assigned_to:
+          type: string
+          format: uuid
+          nullable: true
+        assigned_to_name:
+          type: string
+          readOnly: true
+          default: ''
+        vehicle_number:
+          type: string
+          maxLength: 32
+        priority:
+          $ref: '#/components/schemas/Priority627Enum'
+        status:
+          $ref: '#/components/schemas/Status4e1Enum'
+        dispatched_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        dispatched_at_display:
+          type: string
+          readOnly: true
+        expected_delivery_date:
+          type: string
+          format: date
+          nullable: true
+        expected_delivery_display:
+          type: string
+          readOnly: true
+        actual_delivery_date:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        actual_delivery_display:
+          type: string
+          readOnly: true
+        delay_reason:
+          type: string
+          maxLength: 255
+        delivery_notes:
+          type: string
+        events:
+          type: array
+          items:
+            $ref: '#/components/schemas/ShipmentEvent'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - actual_delivery_date
+      - actual_delivery_display
+      - assigned_to_name
+      - contact_phone_display
+      - created_at
+      - customer
+      - customer_code
+      - customer_name
+      - dispatched_at
+      - dispatched_at_display
+      - events
+      - expected_delivery_display
+      - formatted_address
+      - id
+      - order_number
+      - origin_city
+      - origin_warehouse
+      - origin_warehouse_code
+      - origin_warehouse_name
+      - tracking_id
+      - updated_at
+    ShipmentAssignRequest:
+      type: object
+      properties:
+        assigned_to:
+          type: string
+          format: uuid
+        vehicle_number:
+          type: string
+          default: ''
+      required:
+      - assigned_to
+    ShipmentConfirmDeliveryRequest:
+      type: object
+      properties:
+        location:
+          type: string
+          default: ''
+        delivery_notes:
+          type: string
+          default: ''
+    ShipmentDelayRequest:
+      type: object
+      properties:
+        delay_reason:
+          type: string
+          minLength: 1
+          maxLength: 255
+        expected_delivery_date:
+          type: string
+          format: date
+          nullable: true
+        location:
+          type: string
+          default: ''
+      required:
+      - delay_reason
+    ShipmentEvent:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        previous_status:
+          type: string
+          maxLength: 24
+        new_status:
+          type: string
+          maxLength: 24
+        location:
+          type: string
+          maxLength: 160
+        latitude:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        longitude:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        description:
+          type: string
+          maxLength: 255
+        updated_by:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        updated_by_name:
+          type: string
+          readOnly: true
+          default: System
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        timestamp_display:
+          type: string
+          readOnly: true
+      required:
+      - created_at
+      - description
+      - id
+      - new_status
+      - timestamp_display
+      - updated_by
+      - updated_by_name
+    ShipmentEventRequest:
+      type: object
+      properties:
+        previous_status:
+          type: string
+          maxLength: 24
+        new_status:
+          type: string
+          minLength: 1
+          maxLength: 24
+        location:
+          type: string
+          maxLength: 160
+        latitude:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        longitude:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        description:
+          type: string
+          minLength: 1
+          maxLength: 255
+      required:
+      - description
+      - new_status
+    ShipmentEventWriteRequest:
+      type: object
+      properties:
+        new_status:
+          $ref: '#/components/schemas/NewStatusEnum'
+        location:
+          type: string
+          default: ''
+        latitude:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        longitude:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        description:
+          type: string
+          minLength: 1
+          maxLength: 255
+      required:
+      - description
+      - new_status
+    ShipmentRequest:
+      type: object
+      properties:
+        order:
+          type: string
+          format: uuid
+          nullable: true
+        customer:
+          type: string
+          format: uuid
+        origin_warehouse:
+          type: string
+          format: uuid
+        contact_phone:
+          type: string
+          maxLength: 16
+        address_line1:
+          type: string
+          maxLength: 255
+        address_line2:
+          type: string
+          maxLength: 255
+        locality:
+          type: string
+          maxLength: 120
+        city:
+          type: string
+          minLength: 1
+          maxLength: 100
+        district:
+          type: string
+          maxLength: 100
+        state:
+          type: string
+          minLength: 1
+          maxLength: 100
+        pin_code:
+          type: string
+          maxLength: 6
+        country:
+          type: string
+          minLength: 1
+          maxLength: 60
+        origin_lat:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        origin_lng:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        dest_lat:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        dest_lng:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        current_location_name:
+          type: string
+          maxLength: 160
+        current_lat:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        current_lng:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        is_simulated_tracking:
+          type: boolean
+          description: True when coordinates are simulated for demonstration (not
+            live GPS hardware).
+        estimated_distance_km:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+          nullable: true
+        assigned_to:
+          type: string
+          format: uuid
+          nullable: true
+        vehicle_number:
+          type: string
+          maxLength: 32
+        priority:
+          $ref: '#/components/schemas/Priority627Enum'
+        status:
+          $ref: '#/components/schemas/Status4e1Enum'
+        expected_delivery_date:
+          type: string
+          format: date
+          nullable: true
+        delay_reason:
+          type: string
+          maxLength: 255
+        delivery_notes:
+          type: string
+      required:
+      - customer
+      - origin_warehouse
+    Status1bcEnum:
+      enum:
+      - pending
+      - confirmed
+      - processing
+      - packed
+      - dispatched
+      - delivered
+      - cancelled
+      type: string
+      description: |-
+        * `pending` - Pending
+        * `confirmed` - Confirmed
+        * `processing` - Processing
+        * `packed` - Packed
+        * `dispatched` - Dispatched
+        * `delivered` - Delivered
+        * `cancelled` - Cancelled
+    Status4e1Enum:
+      enum:
+      - created
+      - confirmed
+      - packed
+      - dispatched
+      - in_transit
+      - out_for_delivery
+      - delivered
+      - delayed
+      - failed
+      - cancelled
+      type: string
+      description: |-
+        * `created` - Created
+        * `confirmed` - Confirmed
+        * `packed` - Packed
+        * `dispatched` - Dispatched
+        * `in_transit` - In Transit
+        * `out_for_delivery` - Out for Delivery
+        * `delivered` - Delivered
+        * `delayed` - Delayed
+        * `failed` - Failed
+        * `cancelled` - Cancelled
+    StockAdjustmentRequest:
+      type: object
+      properties:
+        product:
+          type: string
+          format: uuid
+        warehouse:
+          type: string
+          format: uuid
+        new_stock:
+          type: integer
+          maximum: 10000000
+          minimum: 0
+        reason:
+          type: string
+          default: ''
+      required:
+      - new_stock
+      - product
+      - warehouse
+    StockMovementRequest:
+      type: object
+      properties:
+        product:
+          type: string
+          format: uuid
+        warehouse:
+          type: string
+          format: uuid
+        quantity:
+          type: integer
+          maximum: 1000000
+          minimum: 1
+        reference_number:
+          type: string
+          default: ''
+        reason:
+          type: string
+          default: ''
+        is_damaged:
+          type: boolean
+          default: false
+      required:
+      - product
+      - quantity
+      - warehouse
+    StockTransferRequest:
+      type: object
+      properties:
+        product:
+          type: string
+          format: uuid
+        from_warehouse:
+          type: string
+          format: uuid
+        to_warehouse:
+          type: string
+          format: uuid
+        quantity:
+          type: integer
+          maximum: 1000000
+          minimum: 1
+        reason:
+          type: string
+          default: ''
+      required:
+      - from_warehouse
+      - product
+      - quantity
+      - to_warehouse
+    Supplier:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        supplier_code:
+          type: string
+          maxLength: 24
+        name:
+          type: string
+          maxLength: 180
+        contact_person:
+          type: string
+          maxLength: 120
+        phone:
+          type: string
+          maxLength: 16
+        phone_display:
+          type: string
+          readOnly: true
+        email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        gst_number:
+          type: string
+          maxLength: 20
+        category:
+          type: string
+          maxLength: 80
+        address_line1:
+          type: string
+          maxLength: 255
+        address_line2:
+          type: string
+          maxLength: 255
+        locality:
+          type: string
+          maxLength: 120
+        city:
+          type: string
+          maxLength: 100
+        district:
+          type: string
+          maxLength: 100
+        state:
+          type: string
+          maxLength: 100
+        pin_code:
+          type: string
+          maxLength: 6
+        country:
+          type: string
+          maxLength: 60
+        formatted_address:
+          type: string
+          readOnly: true
+        is_active:
+          type: boolean
+        is_demo_supplier:
+          type: boolean
+        notes:
+          type: string
+        reliability_score:
+          type: string
+          readOnly: true
+        rating_band:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - formatted_address
+      - id
+      - name
+      - phone_display
+      - rating_band
+      - reliability_score
+      - supplier_code
+      - updated_at
+    SupplierDelivery:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        supplier:
+          type: string
+          format: uuid
+        purchase_order_ref:
+          type: string
+          maxLength: 40
+        expected_delivery_date:
+          type: string
+          format: date
+        expected_delivery_display:
+          type: string
+          readOnly: true
+        actual_delivery_date:
+          type: string
+          format: date
+        actual_delivery_display:
+          type: string
+          readOnly: true
+        ordered_quantity:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        received_quantity:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        accepted_quantity:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        rejected_quantity:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        delay_days:
+          type: integer
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/SupplierDeliveryStatusEnum'
+          readOnly: true
+        quality_notes:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - actual_delivery_date
+      - actual_delivery_display
+      - created_at
+      - delay_days
+      - expected_delivery_date
+      - expected_delivery_display
+      - id
+      - status
+      - supplier
+    SupplierDeliveryStatusEnum:
+      enum:
+      - on_time
+      - delayed
+      - partial
+      - rejected
+      type: string
+      description: |-
+        * `on_time` - On Time
+        * `delayed` - Delayed
+        * `partial` - Partial
+        * `rejected` - Rejected
+    SupplierRequest:
+      type: object
+      properties:
+        supplier_code:
+          type: string
+          minLength: 1
+          maxLength: 24
+        name:
+          type: string
+          minLength: 1
+          maxLength: 180
+        contact_person:
+          type: string
+          maxLength: 120
+        phone:
+          type: string
+          maxLength: 16
+        email:
+          oneOf:
+          - type: string
+            format: email
+            maxLength: 254
+          - type: string
+            maxLength: 0
+        gst_number:
+          type: string
+          maxLength: 20
+        category:
+          type: string
+          minLength: 1
+          maxLength: 80
+        address_line1:
+          type: string
+          maxLength: 255
+        address_line2:
+          type: string
+          maxLength: 255
+        locality:
+          type: string
+          maxLength: 120
+        city:
+          type: string
+          minLength: 1
+          maxLength: 100
+        district:
+          type: string
+          maxLength: 100
+        state:
+          type: string
+          minLength: 1
+          maxLength: 100
+        pin_code:
+          type: string
+          maxLength: 6
+        country:
+          type: string
+          minLength: 1
+          maxLength: 60
+        is_active:
+          type: boolean
+        is_demo_supplier:
+          type: boolean
+        notes:
+          type: string
+      required:
+      - name
+      - supplier_code
+    SupportTicket:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        ticket_number:
+          type: string
+          readOnly: true
+        customer:
+          type: string
+          format: uuid
+          readOnly: true
+        customer_code:
+          type: string
+          readOnly: true
+        customer_name:
+          type: string
+          readOnly: true
+        subject:
+          type: string
+          maxLength: 180
+        description:
+          type: string
+        priority:
+          $ref: '#/components/schemas/SupportTicketPriorityEnum'
+        status:
+          $ref: '#/components/schemas/SupportTicketStatusEnum'
+        assigned_to:
+          type: string
+          format: uuid
+          nullable: true
+        assigned_to_name:
+          type: string
+          readOnly: true
+          default: ''
+        resolution_notes:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - assigned_to_name
+      - created_at
+      - customer
+      - customer_code
+      - customer_name
+      - description
+      - id
+      - subject
+      - ticket_number
+      - updated_at
+    SupportTicketPriorityEnum:
+      enum:
+      - low
+      - medium
+      - high
+      - urgent
+      type: string
+      description: |-
+        * `low` - Low
+        * `medium` - Medium
+        * `high` - High
+        * `urgent` - Urgent
+    SupportTicketRequest:
+      type: object
+      properties:
+        subject:
+          type: string
+          minLength: 1
+          maxLength: 180
+        description:
+          type: string
+          minLength: 1
+        priority:
+          $ref: '#/components/schemas/SupportTicketPriorityEnum'
+        status:
+          $ref: '#/components/schemas/SupportTicketStatusEnum'
+        assigned_to:
+          type: string
+          format: uuid
+          nullable: true
+        resolution_notes:
+          type: string
+      required:
+      - description
+      - subject
+    SupportTicketStatusEnum:
+      enum:
+      - open
+      - in_progress
+      - resolved
+      - closed
+      type: string
+      description: |-
+        * `open` - Open
+        * `in_progress` - In Progress
+        * `resolved` - Resolved
+        * `closed` - Closed
+    TokenRefresh:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+      required:
+      - access
+      - refresh
+    TokenRefreshRequest:
+      type: object
+      properties:
+        refresh:
+          type: string
+          minLength: 1
+      required:
+      - refresh
+    TransactionTypeEnum:
+      enum:
+      - stock_in
+      - stock_out
+      - transfer_in
+      - transfer_out
+      - adjustment
+      - damaged
+      - reserved
+      - released
+      type: string
+      description: |-
+        * `stock_in` - Stock In
+        * `stock_out` - Stock Out
+        * `transfer_in` - Transfer In
+        * `transfer_out` - Transfer Out
+        * `adjustment` - Adjustment
+        * `damaged` - Damaged
+        * `reserved` - Reserved
+        * `released` - Released
+    UserSummary:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+        full_name:
+          type: string
+          maxLength: 150
+        phone:
+          type: string
+          maxLength: 32
+        company_name:
+          type: string
+          maxLength: 150
+        avatar_color:
+          type: string
+          maxLength: 16
+        is_active:
+          type: boolean
+        is_email_verified:
+          type: boolean
+        is_demo_account:
+          type: boolean
+          readOnly: true
+        employee_access_requested:
+          type: boolean
+        employee_approval_status:
+          $ref: '#/components/schemas/EmployeeApprovalStatusEnum'
+        roles:
+          type: array
+          items:
+            type: string
+          readOnly: true
+        role_details:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+          readOnly: true
+        permissions:
+          type: array
+          items:
+            type: string
+          readOnly: true
+        employee_profile:
+          allOf:
+          - $ref: '#/components/schemas/EmployeeProfile'
+          readOnly: true
+        last_login:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - email
+      - employee_profile
+      - full_name
+      - id
+      - is_demo_account
+      - last_login
+      - permissions
+      - role_details
+      - roles
+      - updated_at
+    VerifyEmailRequest:
+      type: object
+      properties:
+        token:
+          type: string
+          minLength: 1
+      required:
+      - token
+    Warehouse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 24
+        name:
+          type: string
+          maxLength: 150
+        contact_phone:
+          type: string
+          maxLength: 16
+        contact_phone_display:
+          type: string
+          readOnly: true
+        address_line1:
+          type: string
+          maxLength: 255
+        address_line2:
+          type: string
+          maxLength: 255
+        locality:
+          type: string
+          maxLength: 120
+        city:
+          type: string
+          maxLength: 100
+        district:
+          type: string
+          maxLength: 100
+        state:
+          type: string
+          maxLength: 100
+        pin_code:
+          type: string
+          maxLength: 6
+        country:
+          type: string
+          maxLength: 60
+        formatted_address:
+          type: string
+          readOnly: true
+        latitude:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        longitude:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        manager:
+          type: string
+          format: uuid
+          nullable: true
+        manager_name:
+          type: string
+          readOnly: true
+          default: ''
+        total_capacity_units:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          description: Maximum storage capacity in standard paper units (reams/cartons).
+        used_capacity_units:
+          type: integer
+          readOnly: true
+        capacity_utilization_pct:
+          type: number
+          format: double
+          nullable: true
+          readOnly: true
+        products_stored_count:
+          type: integer
+          readOnly: true
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - capacity_utilization_pct
+      - code
+      - contact_phone_display
+      - created_at
+      - formatted_address
+      - id
+      - manager_name
+      - name
+      - products_stored_count
+      - updated_at
+      - used_capacity_units
+    WarehouseRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 24
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        contact_phone:
+          type: string
+          maxLength: 16
+        address_line1:
+          type: string
+          maxLength: 255
+        address_line2:
+          type: string
+          maxLength: 255
+        locality:
+          type: string
+          maxLength: 120
+        city:
+          type: string
+          minLength: 1
+          maxLength: 100
+        district:
+          type: string
+          maxLength: 100
+        state:
+          type: string
+          minLength: 1
+          maxLength: 100
+        pin_code:
+          type: string
+          maxLength: 6
+        country:
+          type: string
+          minLength: 1
+          maxLength: 60
+        latitude:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        longitude:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          nullable: true
+        manager:
+          type: string
+          format: uuid
+          nullable: true
+        total_capacity_units:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          description: Maximum storage capacity in standard paper units (reams/cartons).
+        is_active:
+          type: boolean
+      required:
+      - code
+      - name
+  securitySchemes:
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

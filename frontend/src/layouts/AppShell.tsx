@@ -22,12 +22,13 @@ import {
   Warehouse,
   X,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 
 import { NexusLogo } from "@/components/NexusLogo";
 import { useAuth } from "@/context/AuthContext";
 import { useTheme } from "@/context/ThemeContext";
+import { nexusService } from "@/services/nexusService";
 import type { RoleCode } from "@/types/auth";
 import { getInitials, getPrimaryRoleLabel, hasRole } from "@/utils/roles";
 
@@ -41,35 +42,42 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { label: "Dashboard", to: "/dashboard", icon: LayoutDashboard },
+  { label: "AI Control Tower", to: "/control-tower", icon: Sparkles, roles: ["super_admin", "operations_admin", "warehouse_manager", "logistics_manager", "procurement_manager", "employee"] },
+  { label: "Catalogue", to: "/catalog", icon: Boxes },
+  { label: "Orders", to: "/orders", icon: ShoppingCart },
+  { label: "Shipments & Map", to: "/shipments", icon: Truck },
+  { label: "Inventory & AI", to: "/inventory", icon: Boxes, roles: ["super_admin", "operations_admin", "warehouse_manager", "logistics_manager", "procurement_manager", "employee"] },
+  { label: "Suppliers", to: "/suppliers", icon: Handshake, roles: ["super_admin", "operations_admin", "procurement_manager", "warehouse_manager"] },
+  { label: "Warehouses", to: "/warehouses", icon: Warehouse, roles: ["super_admin", "operations_admin", "warehouse_manager", "logistics_manager", "procurement_manager", "employee"] },
+  { label: "Route Optimizer", to: "/routes", icon: Route, roles: ["super_admin", "operations_admin", "logistics_manager", "employee"] },
+  { label: "Analytics & Reports", to: "/analytics", icon: Activity, roles: ["super_admin", "operations_admin", "warehouse_manager", "logistics_manager", "procurement_manager", "employee"] },
   { label: "Users & Approvals", to: "/admin/users", icon: Users, roles: ["super_admin", "operations_admin"] },
   { label: "Roles & RBAC", to: "/admin/roles", icon: ShieldCheck, roles: ["super_admin", "operations_admin"] },
-  { label: "Audit Logs", to: "/admin/audit-logs", icon: Activity, roles: ["super_admin", "operations_admin"] },
-  { label: "Orders", to: "/roadmap/orders", icon: ShoppingCart, phaseTag: "P2" },
-  { label: "Shipments", to: "/roadmap/shipments", icon: Truck, phaseTag: "C1" },
-  { label: "Inventory", to: "/roadmap/inventory", icon: Boxes, phaseTag: "C2", roles: ["super_admin", "operations_admin", "warehouse_manager", "logistics_manager", "procurement_manager", "employee"] },
-  { label: "Suppliers", to: "/roadmap/suppliers", icon: Handshake, phaseTag: "C3", roles: ["super_admin", "operations_admin", "procurement_manager"] },
-  { label: "Warehouses", to: "/roadmap/warehouses", icon: Warehouse, phaseTag: "C4", roles: ["super_admin", "operations_admin", "warehouse_manager"] },
-  { label: "Route Optimizer", to: "/roadmap/routes", icon: Route, phaseTag: "C4", roles: ["super_admin", "operations_admin", "logistics_manager"] },
-  { label: "AI Control Tower", to: "/roadmap/ai", icon: Sparkles, phaseTag: "C4", roles: ["super_admin", "operations_admin", "warehouse_manager", "logistics_manager", "procurement_manager"] },
+  { label: "Audit Logs", to: "/admin/audit-logs", icon: FileText, roles: ["super_admin", "operations_admin"] },
+  { label: "Notifications", to: "/notifications", icon: Bell },
   { label: "API Docs", to: "/roadmap/api-docs", icon: FileText, roles: ["super_admin", "operations_admin"] },
   { label: "My Profile", to: "/profile", icon: UserIcon },
 ];
 
 const BREADCRUMB_MAP: Record<string, string> = {
   dashboard: "Dashboard",
+  "control-tower": "AI Control Tower",
+  catalog: "INR Product Catalogue",
+  orders: "Orders",
+  support: "Support Tickets",
+  shipments: "Shipment Tracker",
+  inventory: "Inventory & AI Forecast",
+  suppliers: "Suppliers & Scorecards",
+  procurement: "Procurement (PO)",
+  warehouses: "Smart Warehouses",
+  routes: "Route Optimizer",
+  analytics: "Analytics & Reports",
+  notifications: "Notifications",
   admin: "Administration",
   users: "Users & Approvals",
   roles: "Roles & RBAC",
   "audit-logs": "Audit Logs",
   profile: "My Profile",
-  roadmap: "Planned Modules",
-  orders: "Orders (Phase 2)",
-  shipments: "Shipment Tracker (Checkpoint 1)",
-  inventory: "Inventory Predictor (Checkpoint 2)",
-  suppliers: "Supplier Scorecard (Checkpoint 3)",
-  warehouses: "Smart Warehouses (Checkpoint 4)",
-  routes: "Route Optimizer (Checkpoint 4)",
-  ai: "AI Control Tower (Checkpoint 4)",
   "api-docs": "API Documentation",
 };
 
@@ -78,10 +86,18 @@ export function AppShell() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [unreadCount, setUnreadCount] = useState(0);
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const location = useLocation();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    nexusService
+      .getUnreadCount()
+      .then((res) => setUnreadCount(res.unread))
+      .catch(() => {});
+  }, [location.pathname]);
 
   const visibleNav = useMemo(
     () => NAV_ITEMS.filter((item) => !item.roles || hasRole(user, ...item.roles)),
@@ -262,12 +278,16 @@ export function AppShell() {
 
             <button
               type="button"
-              onClick={() => navigate("/roadmap/notifications")}
+              onClick={() => navigate("/notifications")}
               className="relative rounded-xl border border-slate-200 p-2 text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
               aria-label="Notifications"
-              title="Notification centre arrives in Phase 7"
             >
               <Bell className="h-4 w-4" />
+              {unreadCount > 0 && (
+                <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-nexus-danger px-1 text-[9px] font-bold text-white">
+                  {unreadCount}
+                </span>
+              )}
             </button>
 
             {user && (

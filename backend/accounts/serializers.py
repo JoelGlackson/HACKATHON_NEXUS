@@ -4,6 +4,7 @@ from rest_framework import serializers
 from rest_framework_simplejwt.serializers import TokenRefreshSerializer
 from rest_framework_simplejwt.tokens import RefreshToken
 
+from config.localization import normalize_indian_phone
 from users.serializers import UserSummarySerializer
 
 User = get_user_model()
@@ -27,6 +28,9 @@ class RegisterSerializer(serializers.ModelSerializer):
             "confirm_password",
             "request_employee_access",
         ]
+
+    def validate_phone(self, value: str) -> str:
+        return normalize_indian_phone(value)
 
     def validate_email(self, value: str) -> str:
         normalized = value.lower().strip()
@@ -61,6 +65,9 @@ class ProfileUpdateSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = ["full_name", "phone", "company_name"]
+
+    def validate_phone(self, value: str) -> str:
+        return normalize_indian_phone(value)
 
 
 class ChangePasswordSerializer(serializers.Serializer):

@@ -57,6 +57,21 @@ INSTALLED_APPS = [
     "accounts",
     "users",
     "audit",
+    # NEXUS Phase 2 apps
+    "customers",
+    "products",
+    "orders",
+    # NEXUS Phase 3 apps
+    "warehouses",
+    "shipments",
+    # NEXUS Phase 4 & 5 apps
+    "inventory",
+    "suppliers",
+    "procurement",
+    # NEXUS Phase 6 & 7 apps
+    "ai_engine",
+    "notifications",
+    "analytics",
 ]
 
 MIDDLEWARE = [
@@ -131,6 +146,8 @@ else:
         }
     }
 
+ENABLE_CHANNEL_BROADCASTS = env_bool("ENABLE_CHANNEL_BROADCASTS", bool(REDIS_URL))
+
 # Custom User Model
 AUTH_USER_MODEL = "accounts.User"
 
@@ -142,9 +159,9 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 
-# Internationalization
-LANGUAGE_CODE = "en-us"
-TIME_ZONE = "UTC"
+# Internationalization — India localized defaults
+LANGUAGE_CODE = "en-in"
+TIME_ZONE = "Asia/Kolkata"
 USE_I18N = True
 USE_TZ = True
 

@@ -23,8 +23,9 @@ from users.models import EmployeeProfile, Role, UserRole
 DEMO_ACCOUNTS = [
     {
         "email": "admin@nexus-demo.local",
-        "full_name": "Elena Vance (Demo)",
-        "company_name": "NEXUS Paper Distribution",
+        "full_name": "JOEL Glackson",
+        "phone": "+919845011001",
+        "company_name": "NEXUS Paper Distribution (Demo)",
         "roles": [ROLE_SUPER_ADMIN],
         "is_staff": True,
         "is_superuser": True,
@@ -34,8 +35,9 @@ DEMO_ACCOUNTS = [
     },
     {
         "email": "ops@nexus-demo.local",
-        "full_name": "Marcus Chen (Demo)",
-        "company_name": "NEXUS Paper Distribution",
+        "full_name": "USHA",
+        "phone": "+919845011002",
+        "company_name": "NEXUS Paper Distribution (Demo)",
         "roles": [ROLE_OPERATIONS_ADMIN],
         "is_staff": True,
         "employee_code": "NX-0012",
@@ -44,8 +46,9 @@ DEMO_ACCOUNTS = [
     },
     {
         "email": "warehouse@nexus-demo.local",
-        "full_name": "Priya Nair (Demo)",
-        "company_name": "NEXUS Paper Distribution",
+        "full_name": "MANASA",
+        "phone": "+919845011003",
+        "company_name": "NEXUS Paper Distribution (Demo)",
         "roles": [ROLE_WAREHOUSE_MANAGER],
         "employee_code": "NX-0104",
         "department": "Warehousing",
@@ -53,8 +56,9 @@ DEMO_ACCOUNTS = [
     },
     {
         "email": "logistics@nexus-demo.local",
-        "full_name": "David Brooks (Demo)",
-        "company_name": "NEXUS Paper Distribution",
+        "full_name": "HARISH",
+        "phone": "+919845011004",
+        "company_name": "NEXUS Paper Distribution (Demo)",
         "roles": [ROLE_LOGISTICS_MANAGER],
         "employee_code": "NX-0208",
         "department": "Fleet & Logistics",
@@ -62,8 +66,9 @@ DEMO_ACCOUNTS = [
     },
     {
         "email": "procurement@nexus-demo.local",
-        "full_name": "Sofia Alvarez (Demo)",
-        "company_name": "NEXUS Paper Distribution",
+        "full_name": "ARJUN",
+        "phone": "+919845011005",
+        "company_name": "NEXUS Paper Distribution (Demo)",
         "roles": [ROLE_PROCUREMENT_MANAGER],
         "employee_code": "NX-0301",
         "department": "Procurement",
@@ -71,31 +76,50 @@ DEMO_ACCOUNTS = [
     },
     {
         "email": "employee@nexus-demo.local",
-        "full_name": "Liam O'Connor (Demo)",
-        "company_name": "NEXUS Paper Distribution",
-        "roles": [ROLE_EMPLOYEE, ROLE_CUSTOMER],
+        "full_name": "PRIYA",
+        "phone": "+919845011006",
+        "company_name": "NEXUS Paper Distribution (Demo)",
+        "roles": [ROLE_EMPLOYEE],
         "employee_code": "NX-0419",
         "department": "Fulfillment",
         "job_title": "Dispatch Specialist",
     },
     {
-        "email": "customer@nexus-demo.local",
-        "full_name": "Apex Printworks Ltd (Demo)",
-        "company_name": "Apex Printworks Ltd",
+        "email": "rahul@nexus-demo.local",
+        "full_name": "RAHUL",
+        "phone": "+919880122001",
+        "company_name": "Cauvery Print House (Demo)",
         "roles": [ROLE_CUSTOMER],
+    },
+    {
+        "email": "ananya@nexus-demo.local",
+        "full_name": "ANANYA",
+        "phone": "+919880122002",
+        "company_name": "Deccan Packaging & Paper (Demo)",
+        "roles": [ROLE_CUSTOMER],
+    },
+    {
+        "email": "kiran@nexus-demo.local",
+        "full_name": "KIRAN",
+        "phone": "+919880122003",
+        "company_name": "NEXUS Paper Distribution (Demo)",
+        "roles": [ROLE_CUSTOMER, ROLE_EMPLOYEE],
+        "employee_code": "NX-0452",
+        "department": "Customer Success & Dispatch",
+        "job_title": "Operations Associate",
     },
 ]
 
 
 class Command(BaseCommand):
-    help = "Seed clearly labeled demonstration user accounts (DEV ONLY — refuses to run when DEBUG=False)."
+    help = "Seed clearly labeled Indian demonstration user accounts (DEV ONLY — refuses when DEBUG=False)."
 
     def add_arguments(self, parser):
         parser.add_argument(
             "--password",
             type=str,
             default=os.environ.get("NEXUS_DEMO_PASSWORD", "NexusDemo!2026"),
-            help="Password assigned to all seeded demo accounts (dev only).",
+            help="Password assigned to newly created demo accounts (dev only).",
         )
 
     @transaction.atomic
@@ -112,6 +136,7 @@ class Command(BaseCommand):
                 email=spec["email"],
                 defaults={
                     "full_name": spec["full_name"],
+                    "phone": spec.get("phone", ""),
                     "company_name": spec.get("company_name", ""),
                     "is_active": True,
                     "is_email_verified": True,
@@ -125,10 +150,17 @@ class Command(BaseCommand):
                 user.set_password(demo_password)
                 user.save(update_fields=["password"])
                 created_count += 1
-
-            for role_code in spec["roles"]:
-                role = Role.objects.get(code=role_code)
-                UserRole.objects.get_or_create(user=user, role=role)
+                for role_code in spec["roles"]:
+                    role = Role.objects.get(code=role_code)
+                    UserRole.objects.get_or_create(user=user, role=role)
+            else:
+                # Never overwrite passwords or roles on existing users.
+                # Only update display metadata for accounts marked is_demo_account.
+                if user.is_demo_account and (user.full_name != spec["full_name"] or not user.phone):
+                    user.full_name = spec["full_name"]
+                    if not user.phone and spec.get("phone"):
+                        user.phone = spec["phone"]
+                    user.save(update_fields=["full_name", "phone", "updated_at"])
 
             if spec.get("employee_code"):
                 EmployeeProfile.objects.get_or_create(
@@ -146,13 +178,13 @@ class Command(BaseCommand):
                 category=AuditLog.Category.SYSTEM,
                 actor_email="cli:seed_demo",
                 resource_type="System",
-                summary=f"Seeded {created_count} labeled demo accounts for local development",
+                summary=f"Seeded {created_count} labeled Indian demo accounts for local development",
                 metadata={"created_count": created_count},
             )
 
         self.stdout.write(
             self.style.SUCCESS(
-                f"Demo accounts ready ({created_count} created). "
-                f"All demo emails end in @nexus-demo.local."
+                f"Indian demo accounts ready ({created_count} created). "
+                "All demo emails end in @nexus-demo.local."
             )
         )
