@@ -79,6 +79,8 @@ class Shipment(IndianAddressMixin):
     status = models.CharField(max_length=24, choices=Status.choices, default=Status.CREATED, db_index=True)
 
     dispatched_at = models.DateTimeField(null=True, blank=True)
+    last_location_at = models.DateTimeField(null=True, blank=True)
+    tracking_interval_seconds = models.PositiveIntegerField(default=30)
     expected_delivery_date = models.DateField(null=True, blank=True)
     actual_delivery_date = models.DateTimeField(null=True, blank=True)
     delay_reason = models.CharField(max_length=255, blank=True, default="")
@@ -146,3 +148,41 @@ class ShipmentEvent(models.Model):
 
     def __str__(self) -> str:
         return f"{self.shipment.tracking_id}: {self.new_status}"
+
+
+class ShipmentLocationLog(models.Model):
+    """Immutable GPS location breadcrumb trail for real devices, Android apps, or labeled demo simulators."""
+
+    class Source(models.TextChoices):
+        GPS_DEVICE = "gps_device", "Vehicle GPS Device"
+        ANDROID_APP = "android_app", "Driver Android App"
+        PROVIDER_API = "provider_api", "Third-Party GPS Provider API"
+        SIMULATED = "simulated", "Simulated Demo Data"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    shipment = models.ForeignKey(Shipment, on_delete=models.CASCADE, related_name="location_logs")
+    latitude = models.DecimalField(max_digits=9, decimal_places=6)
+    longitude = models.DecimalField(max_digits=9, decimal_places=6)
+    speed_kmh = models.DecimalField(max_digits=6, decimal_places=2, null=True, blank=True)
+    heading = models.DecimalField(max_digits=6, decimal_places=2, null=True, blank=True)
+    accuracy_m = models.DecimalField(max_digits=7, decimal_places=2, null=True, blank=True)
+    location_name = models.CharField(max_length=160, blank=True, default="")
+    source = models.CharField(max_length=24, choices=Source.choices, default=Source.SIMULATED, db_index=True)
+    submitted_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+    )
+    recorded_at = models.DateTimeField(default=timezone.now, db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-recorded_at"]
+        indexes = [
+            models.Index(fields=["shipment", "-recorded_at"]),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.shipment.tracking_id} @ ({self.latitude}, {self.longitude}) [{self.source}]"
+

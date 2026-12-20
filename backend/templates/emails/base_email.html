@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ subject }}</title>
+  </head>
+  <body style="margin:0;padding:0;background-color:#F7F9FC;font-family:Inter,Segoe UI,Arial,sans-serif;color:#0F172A;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#F7F9FC;padding:28px 12px;">
+      <tr>
+        <td align="center">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:580px;background-color:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;">
+            <tr>
+              <td style="background:linear-gradient(135deg,#172554,#4F46E5);padding:20px 28px;color:#FFFFFF;">
+                <div style="font-size:20px;font-weight:800;letter-spacing:0.04em;">NEXUS</div>
+                <div style="font-size:11px;color:#C7D2FE;letter-spacing:0.12em;text-transform:uppercase;margin-top:2px;">
+                  Connecting Every Link. Predicting Every Move.
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:28px;">
+                {% block content %}{% endblock %}
+              </td>
+            </tr>
+            <tr>
+              <td style="background-color:#F8FAFC;border-top:1px solid #E2E8F0;padding:16px 28px;font-size:11px;color:#64748B;">
+                NEXUS — Intelligent Supply Chain Management Platform (India · IST · INR).<br />
+                This is an automated system notification. Please do not reply with passwords or sensitive keys.
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

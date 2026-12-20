@@ -1,0 +1,13 @@
+NEXUS — {{ heading }}
+
+Hello {{ recipient_name }},
+
+{{ message }}
+{% if action_url %}
+{{ action_label|default:"Open NEXUS" }}: {{ action_url }}
+{% endif %}{% if token_hint %}
+One-Time Token: {{ token_hint }}
+{% endif %}{% if footer_note %}
+{{ footer_note }}
+{% endif %}
+— NEXUS Supply Chain Platform (India · IST)

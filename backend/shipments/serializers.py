@@ -7,7 +7,45 @@ from config.localization import (
     normalize_indian_phone,
 )
 
-from .models import Shipment, ShipmentEvent
+from .gps import is_timestamp_stale
+from .models import Shipment, ShipmentEvent, ShipmentLocationLog
+
+
+class ShipmentLocationLogSerializer(serializers.ModelSerializer):
+    recorded_at_display = serializers.SerializerMethodField()
+
+    class Meta:
+        model = ShipmentLocationLog
+        fields = [
+            "id",
+            "latitude",
+            "longitude",
+            "speed_kmh",
+            "heading",
+            "accuracy_m",
+            "location_name",
+            "source",
+            "recorded_at",
+            "recorded_at_display",
+        ]
+        read_only_fields = ["id", "recorded_at_display"]
+
+    def get_recorded_at_display(self, obj) -> str:
+        return format_datetime_ist(obj.recorded_at)
+
+
+class GPSUpdateSerializer(serializers.Serializer):
+    latitude = serializers.DecimalField(max_digits=9, decimal_places=6)
+    longitude = serializers.DecimalField(max_digits=9, decimal_places=6)
+    speed_kmh = serializers.DecimalField(max_digits=6, decimal_places=2, required=False, allow_null=True)
+    heading = serializers.DecimalField(max_digits=6, decimal_places=2, required=False, allow_null=True)
+    accuracy_m = serializers.DecimalField(max_digits=7, decimal_places=2, required=False, allow_null=True)
+    location_name = serializers.CharField(required=False, allow_blank=True, default="")
+    source = serializers.ChoiceField(
+        choices=ShipmentLocationLog.Source.choices,
+        default=ShipmentLocationLog.Source.GPS_DEVICE,
+    )
+    recorded_at = serializers.DateTimeField(required=False)
 
 
 class ShipmentEventSerializer(serializers.ModelSerializer):
@@ -48,6 +86,8 @@ class ShipmentSerializer(serializers.ModelSerializer):
     expected_delivery_display = serializers.SerializerMethodField()
     actual_delivery_display = serializers.SerializerMethodField()
     dispatched_at_display = serializers.SerializerMethodField()
+    last_location_display = serializers.SerializerMethodField()
+    is_location_stale = serializers.SerializerMethodField()
     events = ShipmentEventSerializer(many=True, read_only=True)
 
     class Meta:
@@ -82,6 +122,10 @@ class ShipmentSerializer(serializers.ModelSerializer):
             "current_location_name",
             "current_lat",
             "current_lng",
+            "last_location_at",
+            "last_location_display",
+            "is_location_stale",
+            "tracking_interval_seconds",
             "is_simulated_tracking",
             "estimated_distance_km",
             "assigned_to",
@@ -122,6 +166,12 @@ class ShipmentSerializer(serializers.ModelSerializer):
     def get_dispatched_at_display(self, obj) -> str:
         return format_datetime_ist(obj.dispatched_at)
 
+    def get_last_location_display(self, obj) -> str:
+        return format_datetime_ist(obj.last_location_at)
+
+    def get_is_location_stale(self, obj) -> bool:
+        return is_timestamp_stale(obj.last_location_at)
+
     def validate_contact_phone(self, value: str) -> str:
         return normalize_indian_phone(value)
 
@@ -132,6 +182,8 @@ class PublicTrackingSerializer(serializers.ModelSerializer):
     origin_city = serializers.CharField(source="origin_warehouse.city", read_only=True)
     origin_state = serializers.CharField(source="origin_warehouse.state", read_only=True)
     expected_delivery_display = serializers.SerializerMethodField()
+    last_location_display = serializers.SerializerMethodField()
+    is_location_stale = serializers.SerializerMethodField()
     events = serializers.SerializerMethodField()
 
     class Meta:
@@ -151,6 +203,10 @@ class PublicTrackingSerializer(serializers.ModelSerializer):
             "dest_lng",
             "current_lat",
             "current_lng",
+            "last_location_at",
+            "last_location_display",
+            "is_location_stale",
+            "tracking_interval_seconds",
             "is_simulated_tracking",
             "estimated_distance_km",
             "expected_delivery_date",
@@ -161,6 +217,12 @@ class PublicTrackingSerializer(serializers.ModelSerializer):
 
     def get_expected_delivery_display(self, obj) -> str:
         return format_date_ist(obj.expected_delivery_date)
+
+    def get_last_location_display(self, obj) -> str:
+        return format_datetime_ist(obj.last_location_at)
+
+    def get_is_location_stale(self, obj) -> bool:
+        return is_timestamp_stale(obj.last_location_at)
 
     def get_events(self, obj) -> list[dict]:
         return [

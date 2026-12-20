@@ -1,0 +1,24 @@
+{% extends "emails/base_email.html" %}
+{% block content %}
+  <div style="display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;color:#4F46E5;background-color:#EEF2FF;padding:4px 10px;border-radius:999px;margin-bottom:10px;">
+    {{ badge|default:"Supply Chain Update" }}
+  </div>
+  <h2 style="margin:0 0 10px;font-size:18px;color:#172554;">{{ heading }}</h2>
+  <p style="margin:0 0 14px;font-size:14px;line-height:1.6;color:#334155;">Hello {{ recipient_name }},</p>
+  <p style="margin:0 0 16px;font-size:14px;line-height:1.6;color:#334155;">{{ message }}</p>
+  {% if details %}
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border:1px solid #E2E8F0;border-radius:10px;margin-bottom:18px;font-size:13px;">
+      {% for label, value in details %}
+        <tr>
+          <td style="padding:8px 12px;border-bottom:1px solid #F1F5F9;color:#64748B;width:42%;">{{ label }}</td>
+          <td style="padding:8px 12px;border-bottom:1px solid #F1F5F9;color:#0F172A;font-weight:600;">{{ value }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% endif %}
+  {% if action_url %}
+    <a href="{{ action_url }}" style="display:inline-block;background-color:#4F46E5;color:#FFFFFF;text-decoration:none;font-size:13px;font-weight:600;padding:10px 18px;border-radius:10px;">
+      {{ action_label|default:"View in NEXUS" }}
+    </a>
+  {% endif %}
+{% endblock %}

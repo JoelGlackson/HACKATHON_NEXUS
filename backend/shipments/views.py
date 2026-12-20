@@ -23,14 +23,17 @@ from users.constants import (
     STAFF_ROLE_CODES,
 )
 
-from .models import Shipment, ShipmentEvent
+from .gps import get_gps_provider, is_within_india_bounds
+from .models import Shipment, ShipmentEvent, ShipmentLocationLog
 from .serializers import (
+    GPSUpdateSerializer,
     PublicTrackingSerializer,
     ShipmentAssignSerializer,
     ShipmentConfirmDeliverySerializer,
     ShipmentDelaySerializer,
     ShipmentEventSerializer,
     ShipmentEventWriteSerializer,
+    ShipmentLocationLogSerializer,
     ShipmentSerializer,
 )
 
@@ -351,6 +354,71 @@ class ShipmentViewSet(viewsets.ModelViewSet):
         )
         _broadcast_shipment_update(shipment, ev)
         return Response(ShipmentSerializer(shipment).data)
+
+    @extend_schema(
+        tags=["Shipments"],
+        summary="Submit authenticated GPS coordinate fix for a shipment",
+        request=GPSUpdateSerializer,
+        responses={201: ShipmentLocationLogSerializer},
+    )
+    @action(detail=True, methods=["post"], url_path="gps-update")
+    @transaction.atomic
+    def gps_update(self, request, pk=None):
+        shipment = self.get_object()
+        is_mgr = request.user.has_any_role(LOGISTICS_MANAGERS)
+        is_assigned_driver = shipment.assigned_to_id == request.user.id
+        if not (is_mgr or is_assigned_driver):
+            raise PermissionDenied("Only the assigned delivery personnel or Logistics Managers may submit GPS updates.")
+
+        serializer = GPSUpdateSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        fix = get_gps_provider().normalize_fix(serializer.validated_data)
+
+        log_entry = ShipmentLocationLog.objects.create(
+            shipment=shipment,
+            latitude=fix.latitude,
+            longitude=fix.longitude,
+            speed_kmh=fix.speed_kmh,
+            heading=fix.heading,
+            accuracy_m=fix.accuracy_m,
+            location_name=fix.location_name,
+            source=fix.source,
+            submitted_by=request.user,
+            recorded_at=fix.recorded_at,
+        )
+
+        shipment.current_lat = fix.latitude
+        shipment.current_lng = fix.longitude
+        shipment.last_location_at = fix.recorded_at
+        shipment.is_simulated_tracking = fix.source == ShipmentLocationLog.Source.SIMULATED
+        if fix.location_name:
+            shipment.current_location_name = fix.location_name
+        shipment.save(
+            update_fields=[
+                "current_lat",
+                "current_lng",
+                "last_location_at",
+                "is_simulated_tracking",
+                "current_location_name",
+                "updated_at",
+            ]
+        )
+
+        _broadcast_shipment_update(shipment, None)
+        data = ShipmentLocationLogSerializer(log_entry).data
+        data["outside_india_warning"] = not is_within_india_bounds(fix.latitude, fix.longitude)
+        return Response(data, status=status.HTTP_201_CREATED)
+
+    @extend_schema(
+        tags=["Shipments"],
+        summary="Retrieve GPS location breadcrumb history for an authorized shipment",
+        responses={200: ShipmentLocationLogSerializer(many=True)},
+    )
+    @action(detail=True, methods=["get"], url_path="location-history")
+    def location_history(self, request, pk=None):
+        shipment = self.get_object()
+        logs = shipment.location_logs.all()[:200]
+        return Response(ShipmentLocationLogSerializer(logs, many=True).data)
 
 
 class PublicTrackingView(APIView):

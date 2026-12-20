@@ -1,0 +1,12 @@
+NEXUS — {{ badge|default:"Supply Chain Update" }}
+{{ heading }}
+
+Hello {{ recipient_name }},
+
+{{ message }}
+{% if details %}{% for label, value in details %}
+- {{ label }}: {{ value }}{% endfor %}{% endif %}{% if action_url %}
+
+{{ action_label|default:"View in NEXUS" }}: {{ action_url }}{% endif %}
+
+— NEXUS Supply Chain Platform (India · IST · INR)

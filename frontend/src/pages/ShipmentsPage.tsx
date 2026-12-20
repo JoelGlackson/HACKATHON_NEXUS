@@ -259,13 +259,21 @@ export function ShipmentsPage() {
             <div className="nexus-card space-y-4 p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono text-sm font-bold text-nexus-indigo">{selected.tracking_id}</span>
                     <StatusPill label={selected.status.replace(/_/g, " ")} tone={toneFor(selected.status)} />
+                    <StatusPill
+                      label={selected.is_simulated_tracking ? "DEMO DATA (Simulated)" : "LIVE GPS"}
+                      tone={selected.is_simulated_tracking ? "warning" : "success"}
+                    />
+                    {selected.is_location_stale && selected.status !== "delivered" && (
+                      <StatusPill label="GPS Stale / Awaiting Ping" tone="danger" />
+                    )}
                   </div>
                   <p className="mt-1 flex items-center gap-1.5 text-xs text-nexus-muted">
                     <MapPin className="h-3.5 w-3.5" />
                     Current: <strong className="text-nexus-navy dark:text-white">{selected.current_location_name}</strong> ·
+                    Last GPS: {selected.last_location_display || "No ping yet"} ·
                     Vehicle: {selected.vehicle_number || "Unassigned"} · Driver: {selected.assigned_to_name || "Unassigned"}
                   </p>
                 </div>

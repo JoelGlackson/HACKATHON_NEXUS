@@ -269,8 +269,20 @@ export function ControlTowerPage({ defaultTab = "tower" }: { defaultTab?: "tower
               <div className="nexus-card space-y-2 p-5 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <StatusPill
-                    label={routeResult.source === "osrm_routing_estimate" ? "OSRM Routing Estimate (No Live Traffic)" : "Haversine Fallback Estimate"}
-                    tone={routeResult.source === "osrm_routing_estimate" ? "success" : "warning"}
+                    label={
+                      routeResult.route_mode === "live_traffic"
+                        ? "Live Traffic Route"
+                        : routeResult.route_mode === "road_no_traffic"
+                        ? "Road Route (No Live Traffic)"
+                        : "Offline Estimated Route"
+                    }
+                    tone={
+                      routeResult.route_mode === "live_traffic"
+                        ? "success"
+                        : routeResult.route_mode === "road_no_traffic"
+                        ? "info"
+                        : "warning"
+                    }
                   />
                   <span className="font-bold text-nexus-navy dark:text-white">
                     {routeResult.total_distance_km} km · ~{routeResult.estimated_duration_minutes} mins (saved {routeResult.distance_saved_km} km)

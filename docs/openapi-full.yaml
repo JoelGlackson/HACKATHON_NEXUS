@@ -855,7 +855,7 @@ paths:
   /api/v1/health/:
     get:
       operationId: health_retrieve
-      summary: API health check
+      summary: API health check with DB, Redis, SMTP, GPS, and routing readiness
       tags:
       - System
       security:
@@ -1059,7 +1059,7 @@ paths:
   /api/v1/inventory/transactions/:
     get:
       operationId: inventory_transactions_list
-      summary: List immutable inventory transactions
+      summary: List immutable raw material inventory transactions
       parameters:
       - name: ordering
         required: false
@@ -1734,6 +1734,16 @@ paths:
         description: Number of results to return per page.
         schema:
           type: integer
+      - in: query
+        name: product_type
+        schema:
+          type: string
+          enum:
+          - finished_good
+          - raw_material
+        description: |-
+          * `finished_good` - Finished Paper Product
+          * `raw_material` - Raw Material / Manufacturing Input
       - name: search
         required: false
         in: query
@@ -2441,6 +2451,84 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ShipmentEvent'
+          description: ''
+  /api/v1/shipments/{id}/gps-update/:
+    post:
+      operationId: shipments_gps_update_create
+      summary: Submit authenticated GPS coordinate fix for a shipment
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - Shipments
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GPSUpdateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/GPSUpdateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/GPSUpdateRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShipmentLocationLog'
+          description: ''
+  /api/v1/shipments/{id}/location-history/:
+    get:
+      operationId: shipments_location_history_list
+      summary: Retrieve GPS location breadcrumb history for an authorized shipment
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - Shipments
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedShipmentLocationLogList'
           description: ''
   /api/v1/shipments/{id}/report-delay/:
     post:
@@ -3873,6 +3961,45 @@ components:
           minLength: 1
       required:
       - email
+    GPSUpdateRequest:
+      type: object
+      properties:
+        latitude:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+        longitude:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+        speed_kmh:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          nullable: true
+        heading:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          nullable: true
+        accuracy_m:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,2})?$
+          nullable: true
+        location_name:
+          type: string
+          default: ''
+        source:
+          allOf:
+          - $ref: '#/components/schemas/SourceEnum'
+          default: gps_device
+        recorded_at:
+          type: string
+          format: date-time
+      required:
+      - latitude
+      - longitude
     Inventory:
       type: object
       properties:
@@ -4806,6 +4933,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Shipment'
+    PaginatedShipmentLocationLogList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ShipmentLocationLog'
     PaginatedSupplierDeliveryList:
       type: object
       required:
@@ -5041,6 +5191,8 @@ components:
           type: string
           minLength: 1
           maxLength: 180
+        product_type:
+          $ref: '#/components/schemas/ProductTypeEnum'
         description:
           type: string
         category:
@@ -5168,6 +5320,15 @@ components:
           format: decimal
           pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
           nullable: true
+        last_location_at:
+          type: string
+          format: date-time
+          nullable: true
+        tracking_interval_seconds:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
         is_simulated_tracking:
           type: boolean
           description: True when coordinates are simulated for demonstration (not
@@ -5390,6 +5551,8 @@ components:
         name:
           type: string
           maxLength: 180
+        product_type:
+          $ref: '#/components/schemas/ProductTypeEnum'
         description:
           type: string
         category:
@@ -5527,6 +5690,8 @@ components:
           type: string
           minLength: 1
           maxLength: 180
+        product_type:
+          $ref: '#/components/schemas/ProductTypeEnum'
         description:
           type: string
         category:
@@ -5570,6 +5735,14 @@ components:
       - name
       - selling_price_inr
       - sku
+    ProductTypeEnum:
+      enum:
+      - finished_good
+      - raw_material
+      type: string
+      description: |-
+        * `finished_good` - Finished Paper Product
+        * `raw_material` - Raw Material / Manufacturing Input
     PublicTracking:
       type: object
       description: Public tracking exposes ONLY safe non-PII delivery metadata.
@@ -5626,6 +5799,21 @@ components:
           format: decimal
           pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
           nullable: true
+        last_location_at:
+          type: string
+          format: date-time
+          nullable: true
+        last_location_display:
+          type: string
+          readOnly: true
+        is_location_stale:
+          type: boolean
+          readOnly: true
+        tracking_interval_seconds:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
         is_simulated_tracking:
           type: boolean
           description: True when coordinates are simulated for demonstration (not
@@ -5654,6 +5842,8 @@ components:
       required:
       - events
       - expected_delivery_display
+      - is_location_stale
+      - last_location_display
       - origin_city
       - origin_state
       - tracking_id
@@ -6129,6 +6319,21 @@ components:
           format: decimal
           pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
           nullable: true
+        last_location_at:
+          type: string
+          format: date-time
+          nullable: true
+        last_location_display:
+          type: string
+          readOnly: true
+        is_location_stale:
+          type: boolean
+          readOnly: true
+        tracking_interval_seconds:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
         is_simulated_tracking:
           type: boolean
           description: True when coordinates are simulated for demonstration (not
@@ -6209,6 +6414,8 @@ components:
       - expected_delivery_display
       - formatted_address
       - id
+      - is_location_stale
+      - last_location_display
       - order_number
       - origin_city
       - origin_warehouse
@@ -6360,6 +6567,52 @@ components:
       required:
       - description
       - new_status
+    ShipmentLocationLog:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        latitude:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+        longitude:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+        speed_kmh:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          nullable: true
+        heading:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          nullable: true
+        accuracy_m:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,2})?$
+          nullable: true
+        location_name:
+          type: string
+          maxLength: 160
+        source:
+          $ref: '#/components/schemas/SourceEnum'
+        recorded_at:
+          type: string
+          format: date-time
+        recorded_at_display:
+          type: string
+          readOnly: true
+      required:
+      - id
+      - latitude
+      - longitude
+      - recorded_at_display
     ShipmentRequest:
       type: object
       properties:
@@ -6436,6 +6689,15 @@ components:
           format: decimal
           pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
           nullable: true
+        last_location_at:
+          type: string
+          format: date-time
+          nullable: true
+        tracking_interval_seconds:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
         is_simulated_tracking:
           type: boolean
           description: True when coordinates are simulated for demonstration (not
@@ -6468,6 +6730,18 @@ components:
       required:
       - customer
       - origin_warehouse
+    SourceEnum:
+      enum:
+      - gps_device
+      - android_app
+      - provider_api
+      - simulated
+      type: string
+      description: |-
+        * `gps_device` - Vehicle GPS Device
+        * `android_app` - Driver Android App
+        * `provider_api` - Third-Party GPS Provider API
+        * `simulated` - Simulated Demo Data
     Status1bcEnum:
       enum:
       - pending

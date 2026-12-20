@@ -133,6 +133,8 @@ export interface Shipment {
   current_location_name: string;
   current_lat: string | null;
   current_lng: string | null;
+  last_location_display: string;
+  is_location_stale: boolean;
   is_simulated_tracking: boolean;
   estimated_distance_km: string | null;
   assigned_to_name: string;
@@ -307,6 +309,8 @@ export const nexusService = {
     (await api.post<Shipment>(`/shipments/${id}/confirm-delivery/`, payload)).data,
   addShipmentEvent: async (id: string, payload: { new_status: string; location: string; description: string }) =>
     (await api.post(`/shipments/${id}/events/`, payload)).data,
+  getLocationHistory: async (id: string) =>
+    (await api.get<Array<{ id: string; latitude: string; longitude: string; speed_kmh: string | null; location_name: string; source: string; recorded_at_display: string }>>(`/shipments/${id}/location-history/`)).data,
 
   // Inventory & Forecasting
   listInventory: async (params?: { search?: string; warehouse?: string }) =>

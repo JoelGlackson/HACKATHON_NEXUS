@@ -125,7 +125,12 @@ else:
             "PASSWORD": os.environ.get("POSTGRES_PASSWORD", ""),
             "HOST": os.environ.get("POSTGRES_HOST", "127.0.0.1"),
             "PORT": os.environ.get("POSTGRES_PORT", "5432"),
-            "CONN_MAX_AGE": 60,
+            "CONN_MAX_AGE": int(os.environ.get("POSTGRES_CONN_MAX_AGE", "60")),
+            "CONN_HEALTH_CHECKS": True,
+            "OPTIONS": {
+                "connect_timeout": int(os.environ.get("POSTGRES_CONNECT_TIMEOUT", "10")),
+                "sslmode": os.environ.get("POSTGRES_SSLMODE", "prefer"),
+            },
         }
     }
     ACTIVE_DB_LABEL = "postgresql"
@@ -136,7 +141,11 @@ if REDIS_URL:
     CHANNEL_LAYERS = {
         "default": {
             "BACKEND": "channels_redis.core.RedisChannelLayer",
-            "CONFIG": {"hosts": [REDIS_URL]},
+            "CONFIG": {
+                "hosts": [REDIS_URL],
+                "capacity": 1500,
+                "expiry": 15,
+            },
         }
     }
 else:
@@ -147,6 +156,29 @@ else:
     }
 
 ENABLE_CHANNEL_BROADCASTS = env_bool("ENABLE_CHANNEL_BROADCASTS", bool(REDIS_URL))
+
+# Celery Background Task Configuration
+CELERY_BROKER_URL = os.environ.get("CELERY_BROKER_URL", REDIS_URL or "memory://")
+CELERY_RESULT_BACKEND = os.environ.get("CELERY_RESULT_BACKEND", REDIS_URL or "cache+memory://")
+CELERY_ACCEPT_CONTENT = ["json"]
+CELERY_TASK_SERIALIZER = "json"
+CELERY_RESULT_SERIALIZER = "json"
+CELERY_TIMEZONE = "Asia/Kolkata"
+CELERY_TASK_ALWAYS_EAGER = env_bool("CELERY_TASK_ALWAYS_EAGER", not bool(os.environ.get("CELERY_BROKER_URL")))
+
+# GPS & Routing Provider Configuration
+GPS_PROVIDER = os.environ.get("GPS_PROVIDER", "direct_webhook").strip().lower()
+GPS_STALE_MINUTES = int(os.environ.get("GPS_STALE_MINUTES", "15"))
+GPS_DEFAULT_INTERVAL_SECONDS = int(os.environ.get("GPS_DEFAULT_INTERVAL_SECONDS", "30"))
+LIVE_GPS_API_URL = os.environ.get("LIVE_GPS_API_URL", "").strip()
+LIVE_GPS_API_KEY = os.environ.get("LIVE_GPS_API_KEY", "").strip()
+
+ROUTING_PROVIDER = os.environ.get("ROUTING_PROVIDER", "auto").strip().lower()
+OSRM_BASE_URL = os.environ.get("OSRM_BASE_URL", "https://router.project-osrm.org").rstrip("/")
+MAPBOX_ACCESS_TOKEN = os.environ.get("MAPBOX_ACCESS_TOKEN", "").strip()
+HERE_API_KEY = os.environ.get("HERE_API_KEY", "").strip()
+GOOGLE_MAPS_API_KEY = os.environ.get("GOOGLE_MAPS_API_KEY", "").strip()
+ROUTING_TIMEOUT_SECONDS = int(os.environ.get("ROUTING_TIMEOUT_SECONDS", "6"))
 
 # Custom User Model
 AUTH_USER_MODEL = "accounts.User"
@@ -244,12 +276,14 @@ SPECTACULAR_SETTINGS = {
 # Email Configuration (SMTP when configured; console backend otherwise)
 EMAIL_HOST = os.environ.get("EMAIL_HOST", "").strip()
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "noreply@nexus-scm.local")
+EMAIL_TIMEOUT = int(os.environ.get("EMAIL_TIMEOUT", "10"))
 if EMAIL_HOST:
     EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
     EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
     EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
     EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
-    EMAIL_USE_TLS = env_bool("EMAIL_USE_TLS", True)
+    EMAIL_USE_SSL = env_bool("EMAIL_USE_SSL", False)
+    EMAIL_USE_TLS = False if EMAIL_USE_SSL else env_bool("EMAIL_USE_TLS", True)
 else:
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
