@@ -46,7 +46,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Catalogue", to: "/catalog", icon: Boxes },
   { label: "Orders", to: "/orders", icon: ShoppingCart },
   { label: "Shipments & Map", to: "/shipments", icon: Truck },
-  { label: "Inventory & AI", to: "/inventory", icon: Boxes, roles: ["super_admin", "operations_admin", "warehouse_manager", "logistics_manager", "procurement_manager", "employee"] },
+  { label: "Raw Materials Inv.", to: "/inventory", icon: Boxes, roles: ["super_admin", "operations_admin", "warehouse_manager", "logistics_manager", "procurement_manager", "employee"] },
   { label: "Suppliers", to: "/suppliers", icon: Handshake, roles: ["super_admin", "operations_admin", "procurement_manager", "warehouse_manager"] },
   { label: "Warehouses", to: "/warehouses", icon: Warehouse, roles: ["super_admin", "operations_admin", "warehouse_manager", "logistics_manager", "procurement_manager", "employee"] },
   { label: "Route Optimizer", to: "/routes", icon: Route, roles: ["super_admin", "operations_admin", "logistics_manager", "employee"] },

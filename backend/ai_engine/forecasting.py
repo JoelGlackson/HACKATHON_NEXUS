@@ -13,15 +13,16 @@ from django.db.models.functions import TruncDate
 from django.utils import timezone
 from sklearn.linear_model import LinearRegression
 
-from inventory.models import Inventory
-from orders.models import OrderItem
+from inventory.models import Inventory, InventoryTransaction
 
 MODEL_DIR = Path(settings.PROJECT_ROOT) / "ml_models" / "inventory_prediction"
 
 
 def forecast_product_demand(product_id=None, horizon_days: int = 14) -> list[dict]:
     horizon_days = max(7, min(int(horizon_days or 14), 90))
-    inventories = Inventory.objects.select_related("product", "warehouse")
+    inventories = Inventory.objects.select_related("product", "warehouse").filter(
+        product__product_type="raw_material"
+    )
     if product_id:
         inventories = inventories.filter(product_id=product_id)
 
@@ -50,13 +51,17 @@ def forecast_product_demand(product_id=None, horizon_days: int = 14) -> list[dic
     for pid, info in product_map.items():
         product = info["product"]
         rows = list(
-            OrderItem.objects.filter(product=product)
-            .exclude(order__status="cancelled")
-            .annotate(day=TruncDate("order__order_date"))
+            InventoryTransaction.objects.filter(
+                product=product,
+                transaction_type__in=["stock_out", "damaged"],
+            )
+            .annotate(day=TruncDate("created_at"))
             .values("day")
             .annotate(qty=Sum("quantity"))
             .order_by("day")
         )
+        # Convert negative outbound transaction totals to positive consumption magnitudes
+        rows = [{"day": r["day"], "qty": abs(int(r["qty"] or 0))} for r in rows if r["qty"]]
         n_days = len(rows)
         avail = info["available_stock"]
         reorder_lvl = info["reorder_level"]

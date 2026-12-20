@@ -132,7 +132,9 @@ class ControlTowerView(APIView):
         active_shipments = shipments_qs.exclude(status__in=["delivered", "cancelled"]).count()
 
         low_stock_items = [
-            i for i in Inventory.objects.select_related("product", "warehouse") if i.stock_status in {"out_of_stock", "critical", "low_stock"}
+            i
+            for i in Inventory.objects.select_related("product", "warehouse").filter(product__product_type="raw_material")
+            if i.stock_status in {"out_of_stock", "critical", "low_stock"}
         ]
         forecasts = forecast_product_demand(horizon_days=14)
         at_risk_forecasts = [f for f in forecasts if f["shortage_risk"] in {"critical", "high"}]

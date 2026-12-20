@@ -70,7 +70,11 @@ export function CatalogAndOrdersPage({ defaultTab = "orders" }: { defaultTab?: "
     try {
       const [cRes, pRes, oRes, tRes] = await Promise.all([
         nexusService.listCategories(),
-        nexusService.listProducts({ search: search || undefined, category: catFilter || undefined }),
+        nexusService.listProducts({
+          search: search || undefined,
+          category: catFilter || undefined,
+          product_type: "finished_good",
+        }),
         nexusService.listOrders(),
         nexusService.listSupportTickets(),
       ]);

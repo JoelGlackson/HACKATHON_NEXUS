@@ -27,11 +27,13 @@ class ProcurementAndScorecardTests(APITestCase):
         UserRole.objects.create(user=self.pm, role=Role.objects.get(code=ROLE_PROCUREMENT_MANAGER))
         cat = ProductCategory.objects.create(name="Packaging", slug="packaging")
         self.product = Product.objects.create(
-            sku="PKG-KRF-120",
-            name="Kraft Paper Roll",
+            sku="RAW-CHM-ST",
+            name="Cationic Starch Powder",
+            product_type=Product.ProductType.RAW_MATERIAL,
             category=cat,
-            selling_price_inr=Decimal("1200.00"),
-            cost_price_inr=Decimal("900.00"),
+            unit_of_measurement="Bag (50kg)",
+            selling_price_inr=Decimal("3200.00"),
+            cost_price_inr=Decimal("2700.00"),
         )
         self.wh = Warehouse.objects.create(code="WH-CHN", name="Chennai Hub", city="Chennai", state="Tamil Nadu")
         self.supplier = Supplier.objects.create(

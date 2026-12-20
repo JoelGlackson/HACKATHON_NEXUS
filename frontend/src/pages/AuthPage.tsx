@@ -247,81 +247,73 @@ export function AuthPage({ initialMode = "login" }: { initialMode?: AuthMode }) 
   };
 
   return (
-    <div className="grid min-h-screen grid-cols-1 bg-nexus-bg dark:bg-[#070C1A] lg:grid-cols-12">
+    <div className="grid min-h-screen grid-cols-1 bg-nexus-bg dark:bg-[#070C1A] lg:h-screen lg:grid-cols-12 lg:overflow-hidden">
       {/* LEFT PANEL — About NEXUS */}
-      <section className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0B1437] via-nexus-navy to-[#1E1B4B] px-7 py-9 text-white sm:px-10 lg:col-span-7 lg:px-14 lg:py-11">
+      <section className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0B1437] via-nexus-navy to-[#1E1B4B] px-6 py-5 text-white sm:px-8 lg:col-span-7 lg:h-full lg:px-10 lg:py-5 xl:px-12 xl:py-6">
         {/* Subtle ambient glows */}
-        <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-nexus-cyan/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-28 -left-16 h-80 w-80 rounded-full bg-nexus-violet/20 blur-3xl" />
+        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-nexus-cyan/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-28 -left-16 h-72 w-72 rounded-full bg-nexus-violet/20 blur-3xl" />
 
-        <div className="relative z-10 space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="relative z-10 space-y-3 xl:space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <NexusLogo variant="light" />
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-[11px] font-semibold tracking-wide text-cyan-200">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-cyan-200">
               <span className="h-1.5 w-1.5 rounded-full bg-cyan-300" />
               AI Control Tower Platform
             </span>
           </div>
 
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300">
               Connecting Every Link. Predicting Every Move.
             </p>
-            <h1 className="mt-2.5 text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl xl:text-[34px]">
+            <h1 className="mt-1 text-xl font-extrabold leading-tight tracking-tight sm:text-2xl xl:text-[28px]">
               Intelligent Supply Chain Operations, Unified in Real Time.
             </h1>
-            <div className="mt-3.5 space-y-2.5 text-[13.5px] leading-relaxed text-slate-300">
-              <p>
-                NEXUS is an intelligent supply chain management platform that transforms traditional logistics
-                operations into a connected, data-driven ecosystem.
-              </p>
-              <p>
-                We bring customers, employees, suppliers, warehouses and transportation operations together in one
-                unified platform. By combining artificial intelligence, predictive analytics and real-time tracking,
-                NEXUS helps businesses anticipate disruptions, optimize inventory, improve delivery performance and
-                make smarter operational decisions.
-              </p>
-            </div>
+            <p className="mt-1.5 text-[12px] leading-relaxed text-slate-300 xl:text-[13px]">
+              NEXUS brings customers, employees, suppliers, warehouses and transportation operations together in one
+              AI-powered platform — anticipating disruptions, optimizing raw material inventory, improving delivery
+              performance, and enabling smarter operational decisions across India.
+            </p>
           </div>
 
           <SupplyChainIllustration />
 
           {/* Who We Are / Mission / Vision */}
-          <div className="grid gap-3 sm:grid-cols-3">
-            <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-300">Who We Are</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
-                A unified enterprise supply chain platform built to connect paper distribution stakeholders, shipments,
-                warehouses, and predictive intelligence.
+          <div className="grid gap-2.5 sm:grid-cols-3">
+            <div className="rounded-xl border border-white/10 bg-white/[0.04] p-2.5">
+              <h3 className="text-[10px] font-bold uppercase tracking-wider text-cyan-300">Who We Are</h3>
+              <p className="mt-1 text-[11px] leading-snug text-slate-300">
+                A unified supply chain platform connecting paper manufacturing inputs, stakeholders, and AI analytics.
               </p>
             </div>
-            <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-indigo-300">Our Mission</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
-                To simplify supply chain complexity through intelligent technology, automation and connected operations.
+            <div className="rounded-xl border border-white/10 bg-white/[0.04] p-2.5">
+              <h3 className="text-[10px] font-bold uppercase tracking-wider text-indigo-300">Our Mission</h3>
+              <p className="mt-1 text-[11px] leading-snug text-slate-300">
+                Simplify supply chain complexity through intelligent technology, automation, and connected operations.
               </p>
             </div>
-            <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-violet-300">Our Vision</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
-                To build a smarter, more transparent and sustainable supply chain.
+            <div className="rounded-xl border border-white/10 bg-white/[0.04] p-2.5">
+              <h3 className="text-[10px] font-bold uppercase tracking-wider text-violet-300">Our Vision</h3>
+              <p className="mt-1 text-[11px] leading-snug text-slate-300">
+                Build a smarter, more transparent, and sustainable supply chain aligned with SDGs 9, 12 & 13.
               </p>
             </div>
           </div>
 
           {/* Solutions */}
           <div>
-            <h3 className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">
+            <h3 className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">
               Our Solutions
             </h3>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
               {SOLUTIONS.map(({ icon: Icon, label }) => (
                 <div
                   key={label}
-                  className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-xs font-medium text-slate-200"
+                  className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-[11px] font-medium text-slate-200"
                 >
                   <Icon className="h-3.5 w-3.5 shrink-0 text-cyan-300" />
-                  <span>{label}</span>
+                  <span className="truncate">{label}</span>
                 </div>
               ))}
             </div>
@@ -329,11 +321,11 @@ export function AuthPage({ initialMode = "login" }: { initialMode?: AuthMode }) 
         </div>
 
         {/* Technology Highlights */}
-        <div className="relative z-10 mt-6 flex flex-wrap items-center gap-2 border-t border-white/10 pt-4">
+        <div className="relative z-10 mt-3 flex flex-wrap items-center gap-1.5 border-t border-white/10 pt-3">
           {TECH_HIGHLIGHTS.map(({ icon: Icon, label }) => (
             <span
               key={label}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[11px] font-medium text-slate-200"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-0.5 text-[10px] font-medium text-slate-200"
             >
               <Icon className="h-3 w-3 text-nexus-cyan" />
               {label}
@@ -343,7 +335,7 @@ export function AuthPage({ initialMode = "login" }: { initialMode?: AuthMode }) 
       </section>
 
       {/* RIGHT PANEL — Authentication */}
-      <section className="flex flex-col items-center justify-center px-6 py-10 sm:px-10 lg:col-span-5 lg:px-12">
+      <section className="flex flex-col items-center justify-center px-6 py-6 sm:px-8 lg:col-span-5 lg:h-full lg:overflow-y-auto lg:px-10">
         <div className="w-full max-w-md">
           {/* Tabs for primary flows */}
           {(mode === "login" || mode === "register") && (

@@ -24,13 +24,15 @@ class InventoryTests(APITestCase):
             email="manasa@test.local", full_name="MANASA", password="StrongPassword!123"
         )
         UserRole.objects.create(user=self.wm, role=Role.objects.get(code=ROLE_WAREHOUSE_MANAGER))
-        cat = ProductCategory.objects.create(name="Copy Paper", slug="copy-paper")
+        cat = ProductCategory.objects.create(name="Wood Pulp & Fiber", slug="raw-pulp-fiber")
         self.product = Product.objects.create(
-            sku="PPR-A4-80",
-            name="A4 80 GSM",
+            sku="RAW-PLP-HW",
+            name="Bleached Hardwood Kraft Pulp",
+            product_type=Product.ProductType.RAW_MATERIAL,
             category=cat,
-            selling_price_inr=Decimal("300.00"),
-            cost_price_inr=Decimal("200.00"),
+            unit_of_measurement="Tonne",
+            selling_price_inr=Decimal("58000.00"),
+            cost_price_inr=Decimal("52000.00"),
         )
         self.wh1 = Warehouse.objects.create(code="WH-BLR", name="Bengaluru", city="Bengaluru")
         self.wh2 = Warehouse.objects.create(code="WH-MYS", name="Mysuru", city="Mysuru")

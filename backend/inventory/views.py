@@ -38,7 +38,9 @@ class IsInventoryStaff(permissions.BasePermission):
 class InventoryViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.GenericViewSet):
     serializer_class = InventorySerializer
     permission_classes = [IsInventoryStaff]
-    queryset = Inventory.objects.select_related("product", "warehouse")
+    queryset = Inventory.objects.select_related("product", "warehouse").filter(
+        product__product_type="raw_material"
+    )
     search_fields = ["product__sku", "product__name", "warehouse__code", "warehouse__city"]
     filterset_fields = ["warehouse", "product"]
     ordering_fields = ["current_stock", "updated_at", "reorder_level"]
@@ -47,10 +49,12 @@ class InventoryViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewset
         if not user.has_any_role(INVENTORY_WRITERS):
             raise PermissionDenied("Not authorized to modify inventory.")
 
-    @extend_schema(tags=["Inventory"], summary="List immutable inventory transactions", responses={200: InventoryTransactionSerializer(many=True)})
+    @extend_schema(tags=["Inventory"], summary="List immutable raw material inventory transactions", responses={200: InventoryTransactionSerializer(many=True)})
     @action(detail=False, methods=["get"], url_path="transactions")
     def transactions(self, request):
-        qs = InventoryTransaction.objects.select_related("product", "warehouse", "performed_by")
+        qs = InventoryTransaction.objects.select_related("product", "warehouse", "performed_by").filter(
+            product__product_type="raw_material"
+        )
         wh = request.query_params.get("warehouse")
         prod = request.query_params.get("product")
         tx_type = request.query_params.get("transaction_type")

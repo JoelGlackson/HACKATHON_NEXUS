@@ -139,7 +139,7 @@ export function ShipmentsPage() {
               placeholder="Track ID (NXS-...)"
               value={trackInput}
               onChange={(e) => setTrackInput(e.target.value)}
-              className="nexus-input w-48 py-2 pl-8 text-xs font-mono"
+              className="nexus-input w-52 py-2 pl-9 text-xs font-mono"
             />
           </div>
           <button type="button" onClick={handlePublicLookup} className="nexus-btn-secondary py-2 text-xs">

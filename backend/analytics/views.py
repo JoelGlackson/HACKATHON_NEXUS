@@ -48,7 +48,9 @@ class AnalyticsOverviewView(APIView):
         sh_delayed = shipments.filter(status="delayed").count()
         sh_active = shipments.exclude(status__in=["delivered", "cancelled", "failed"]).count()
 
-        inv_qs = Inventory.objects.select_related("product", "warehouse")
+        inv_qs = Inventory.objects.select_related("product", "warehouse").filter(
+            product__product_type="raw_material"
+        )
         inv_value = sum((i.current_stock * i.product.cost_price_inr for i in inv_qs), Decimal("0.00"))
         low_stock_count = sum(1 for i in inv_qs if i.stock_status in {"out_of_stock", "critical", "low_stock"})
 
@@ -152,7 +154,11 @@ class InventoryAnalyticsView(APIView):
 
     @extend_schema(tags=["Analytics"], summary="Inventory health distribution across warehouses", responses={200: dict})
     def get(self, request):
-        inv = list(Inventory.objects.select_related("product", "warehouse"))
+        inv = list(
+            Inventory.objects.select_related("product", "warehouse").filter(
+                product__product_type="raw_material"
+            )
+        )
         status_counts: dict[str, int] = {}
         by_wh: dict[str, dict] = {}
         for item in inv:
@@ -281,9 +287,9 @@ class ExportReportView(APIView):
                     str(i.reorder_level),
                     i.stock_status,
                 ]
-                for i in Inventory.objects.select_related("product", "warehouse")[:500]
+                for i in Inventory.objects.select_related("product", "warehouse").filter(product__product_type="raw_material")[:500]
             ]
-            return "NEXUS Inventory Report", ["SKU", "Product", "Warehouse", "Current", "Reserved", "Available", "Reorder Lvl", "Status"], rows
+            return "NEXUS Raw Materials & Inputs Inventory Report", ["SKU", "Raw Material / Input", "Warehouse", "Current", "Reserved", "Available", "Reorder Lvl", "Status"], rows
 
         if report_type == "suppliers":
             rows = []

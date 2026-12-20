@@ -96,10 +96,10 @@ export function InventoryPage() {
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-xl font-extrabold tracking-tight text-nexus-navy dark:text-white">
-            Inventory & AI Demand Predictor
+            Raw Materials & Manufacturing Inputs
           </h1>
           <p className="mt-0.5 text-xs text-nexus-muted">
-            Checkpoint 2 · Immutable stock ledger, low-stock alerts, and Scikit-learn demand forecasts.
+            Checkpoint 2 · Pulp, fibers, chemicals, mineral fillers, packaging inputs, immutable ledger & Scikit-learn forecasts.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">

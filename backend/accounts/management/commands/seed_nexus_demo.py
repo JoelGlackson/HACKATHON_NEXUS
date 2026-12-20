@@ -401,9 +401,11 @@ class Command(BaseCommand):
                 related_object_type="Shipment",
             )
 
+        call_command("seed_raw_materials")
+
         self.stdout.write(
             self.style.SUCCESS(
-                "Complete Indian NEXUS demo ecosystem seeded: 5 warehouses, 8 INR products, "
-                "4 suppliers with scorecards, 12 orders, 6 simulated Indian shipments, 3 POs."
+                "Complete Indian NEXUS demo ecosystem seeded: 5 warehouses, 8 INR finished products, "
+                "10 raw material inputs, 4 suppliers with scorecards, 12 orders, 6 simulated Indian shipments, 3 POs."
             )
         )

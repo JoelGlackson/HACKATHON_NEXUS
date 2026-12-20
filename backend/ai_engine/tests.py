@@ -26,8 +26,16 @@ class AIAndAnalyticsTests(APITestCase):
             email="rahul@test.local", full_name="RAHUL", password="StrongPassword!123"
         )
         UserRole.objects.create(user=self.customer, role=Role.objects.get(code=ROLE_CUSTOMER))
-        cat = ProductCategory.objects.create(name="Copy Paper", slug="copy-paper")
-        p = Product.objects.create(sku="T-A4", name="A4", category=cat, selling_price_inr=Decimal("250"), cost_price_inr=Decimal("180"))
+        cat = ProductCategory.objects.create(name="Chemicals & Additives", slug="raw-chemicals")
+        p = Product.objects.create(
+            sku="RAW-CHM-AKD",
+            name="AKD Sizing Agent",
+            product_type=Product.ProductType.RAW_MATERIAL,
+            category=cat,
+            unit_of_measurement="Drum (200L)",
+            selling_price_inr=Decimal("24000"),
+            cost_price_inr=Decimal("20500"),
+        )
         wh = Warehouse.objects.create(code="WH-B", name="Bengaluru", city="Bengaluru", latitude=Decimal("12.9716"), longitude=Decimal("77.5946"))
         Inventory.objects.create(product=p, warehouse=wh, current_stock=10, reorder_level=50, minimum_stock=20)
 

@@ -22,8 +22,8 @@ const EDGES: Array<[number, number]> = [
 
 export function SupplyChainIllustration() {
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-3 backdrop-blur-sm">
-      <svg viewBox="0 0 420 218" className="h-44 w-full" role="img" aria-label="Connected NEXUS supply chain network">
+    <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] px-3 py-1.5 backdrop-blur-sm">
+      <svg viewBox="0 0 420 218" className="h-28 w-full xl:h-36" role="img" aria-label="Connected NEXUS supply chain network">
         <defs>
           <linearGradient id="edgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#06B6D4" stopOpacity="0.65" />

@@ -55,7 +55,7 @@ export function SuppliersProcurementPage({ defaultTab = "scorecards" }: { defaul
         nexusService.compareSuppliers(),
         nexusService.listPOs(),
         nexusService.listWarehouses(),
-        nexusService.listProducts(),
+        nexusService.listProducts({ product_type: "raw_material" }),
       ]);
       setSuppliers(sRes.results);
       setScorecards(scRes);

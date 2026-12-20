@@ -52,7 +52,7 @@ class ProductViewSet(viewsets.ModelViewSet):
     serializer_class = ProductSerializer
     permission_classes = [IsCatalogManagerOrReadOnly]
     search_fields = ["sku", "name", "description", "category__name"]
-    filterset_fields = ["category", "is_active"]
+    filterset_fields = ["category", "is_active", "product_type"]
     ordering_fields = ["name", "selling_price_inr", "created_at", "sku"]
     ordering = ["name"]
 

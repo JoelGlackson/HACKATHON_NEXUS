@@ -25,6 +25,7 @@ class ProductSerializer(serializers.ModelSerializer):
             "id",
             "sku",
             "name",
+            "product_type",
             "description",
             "category",
             "category_name",

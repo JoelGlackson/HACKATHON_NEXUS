@@ -273,7 +273,7 @@ export interface NotificationItem {
 export const nexusService = {
   // Catalog & Orders
   listCategories: async () => (await api.get<ProductCategory[]>("/product-categories/")).data,
-  listProducts: async (params?: { search?: string; category?: string }) =>
+  listProducts: async (params?: { search?: string; category?: string; product_type?: "finished_good" | "raw_material" }) =>
     (await api.get<PaginatedResponse<Product>>("/products/", { params })).data,
   listOrders: async (params?: { search?: string; status?: string }) =>
     (await api.get<PaginatedResponse<Order>>("/orders/", { params })).data,

@@ -24,9 +24,19 @@ class ProductCategory(models.Model):
 
 
 class Product(models.Model):
+    class ProductType(models.TextChoices):
+        FINISHED_GOOD = "finished_good", "Finished Paper Product"
+        RAW_MATERIAL = "raw_material", "Raw Material / Manufacturing Input"
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     sku = models.CharField(max_length=48, unique=True, db_index=True)
     name = models.CharField(max_length=180, db_index=True)
+    product_type = models.CharField(
+        max_length=24,
+        choices=ProductType.choices,
+        default=ProductType.FINISHED_GOOD,
+        db_index=True,
+    )
     description = models.TextField(blank=True, default="")
     category = models.ForeignKey(
         ProductCategory,

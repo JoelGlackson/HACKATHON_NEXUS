@@ -88,7 +88,7 @@ class InventoryTransactionSerializer(serializers.ModelSerializer):
 
 
 class StockMovementSerializer(serializers.Serializer):
-    product = serializers.PrimaryKeyRelatedField(queryset=Product.objects.all())
+    product = serializers.PrimaryKeyRelatedField(queryset=Product.objects.filter(product_type="raw_material"))
     warehouse = serializers.PrimaryKeyRelatedField(queryset=Warehouse.objects.all())
     quantity = serializers.IntegerField(min_value=1, max_value=1000000)
     reference_number = serializers.CharField(required=False, allow_blank=True, default="")
@@ -97,7 +97,7 @@ class StockMovementSerializer(serializers.Serializer):
 
 
 class StockTransferSerializer(serializers.Serializer):
-    product = serializers.PrimaryKeyRelatedField(queryset=Product.objects.all())
+    product = serializers.PrimaryKeyRelatedField(queryset=Product.objects.filter(product_type="raw_material"))
     from_warehouse = serializers.PrimaryKeyRelatedField(queryset=Warehouse.objects.all())
     to_warehouse = serializers.PrimaryKeyRelatedField(queryset=Warehouse.objects.all())
     quantity = serializers.IntegerField(min_value=1, max_value=1000000)
@@ -105,7 +105,7 @@ class StockTransferSerializer(serializers.Serializer):
 
 
 class StockAdjustmentSerializer(serializers.Serializer):
-    product = serializers.PrimaryKeyRelatedField(queryset=Product.objects.all())
+    product = serializers.PrimaryKeyRelatedField(queryset=Product.objects.filter(product_type="raw_material"))
     warehouse = serializers.PrimaryKeyRelatedField(queryset=Warehouse.objects.all())
     new_stock = serializers.IntegerField(min_value=0, max_value=10000000)
     reason = serializers.CharField(required=False, allow_blank=True, default="")
